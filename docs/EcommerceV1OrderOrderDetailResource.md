@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **billing_address** | [**EcommerceV1OrderOrderDetailResourceBillingAddress**](EcommerceV1OrderOrderDetailResourceBillingAddress.md) |  | [optional] [default to undefined]
 **items** | [**Array&lt;EcommerceV1OrderOrderDetailResourceItemsInner&gt;**](EcommerceV1OrderOrderDetailResourceItemsInner.md) | The order line items. | [optional] [default to undefined]
 **fulfillments** | [**Array&lt;EcommerceV1OrderOrderDetailResourceFulfillmentsInner&gt;**](EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md) | The order fulfilments with tracking. | [optional] [default to undefined]
+**shipping_methods** | [**Array&lt;EcommerceV1OrderOrderShippingMethodResource&gt;**](EcommerceV1OrderOrderShippingMethodResource.md) | The shipping methods selected for the order, oldest first. Empty when the order has none. | [optional] [default to undefined]
 
 ## Example
 
@@ -56,6 +57,7 @@ const instance: EcommerceV1OrderOrderDetailResource = {
     billing_address,
     items,
     fulfillments,
+    shipping_methods,
 };
 ```
 
