@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **created_at** | **string** |  | [optional] [default to undefined]
 **expires_at** | **string** |  | [optional] [default to undefined]
 **verification** | [**DomainsV1DomainDomainVerificationResource**](DomainsV1DomainDomainVerificationResource.md) |  | [optional] [default to undefined]
+**folders** | [**Array&lt;DomainsV1DomainDomainFolderResource&gt;**](DomainsV1DomainDomainFolderResource.md) | Array of [&#x60;Domains.V1.Domain.DomainFolderResource&#x60;](#model/domainsv1domaindomainfolderresource) | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: DomainsV1DomainDomainResource = {
     created_at,
     expires_at,
     verification,
+    folders,
 };
 ```
 
