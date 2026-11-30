@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **status** | **string** | &#x60;running&#x60; while the website is still being set up, &#x60;completed&#x60; once the setup has finished, &#x60;failed&#x60; when it stopped before finishing or has not reported progress for over an hour. | [default to undefined]
 **created_at** | **string** | When the setup was requested. | [default to undefined]
 **updated_at** | **string** | When the setup last reported progress. | [default to undefined]
+**error** | [**HostingV1OnboardingsOnboardingErrorResource**](HostingV1OnboardingsOnboardingErrorResource.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: HostingV1OnboardingsOnboardingResource = {
     status,
     created_at,
     updated_at,
+    error,
 };
 ```
 
