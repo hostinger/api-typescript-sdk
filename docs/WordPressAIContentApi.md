@@ -73,7 +73,7 @@ const { status, data } = await apiInstance.generateImagesV1(
 # **getGenerationResultV1**
 > WordPressV1ContentGenerationResource getGenerationResultV1()
 
-Get the result of an AI content generation started for the specified WordPress installation, such as an image generation started with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/content/images/generate.  While the generation is still running only `status: in-progress` is returned; poll every few seconds. Once `completed`, `result` holds the generated content shaped according to `type`: temporary image URLs together with the time they expire for `image-generation`, or the generated website document for `website-generation` (started from the Hostinger WordPress plugin). A `failed` generation has no `result`. Unknown or expired generation IDs return 404.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+Get the result of an AI content generation started for the specified WordPress installation, such as an image generation started with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/content/images/generate.  While the generation is still running only `status: in-progress` is returned; poll every few seconds. Once `completed`, `result` holds the generated content shaped according to `type`: temporary image URLs together with the time they expire for `image-generation`, the post title, HTML content and SEO metadata for `post-generation`, or the generated website document for `website-generation`. Post and website generations are started from the Hostinger WordPress plugin. A `failed` generation has no `result`. Unknown or expired generation IDs return 404.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
 ### Example
 
@@ -89,7 +89,7 @@ const apiInstance = new WordPressAIContentApi(configuration);
 let username: string; // (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let generationId: string; //Generation ID returned when the generation was started (default to undefined)
-let type: 'website-generation' | 'image-generation'; //Generation type to look up. When omitted, every generation type is checked. (optional) (default to undefined)
+let type: 'website-generation' | 'image-generation' | 'post-generation'; //Generation type to look up. When omitted, every generation type is checked. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getGenerationResultV1(
     username,
@@ -106,7 +106,7 @@ const { status, data } = await apiInstance.getGenerationResultV1(
 | **username** | [**string**] |  | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 | **generationId** | [**string**] | Generation ID returned when the generation was started | defaults to undefined|
-| **type** | [**&#39;website-generation&#39; | &#39;image-generation&#39;**]**Array<&#39;website-generation&#39; &#124; &#39;image-generation&#39;>** | Generation type to look up. When omitted, every generation type is checked. | (optional) defaults to undefined|
+| **type** | [**&#39;website-generation&#39; | &#39;image-generation&#39; | &#39;post-generation&#39;**]**Array<&#39;website-generation&#39; &#124; &#39;image-generation&#39; &#124; &#39;post-generation&#39;>** | Generation type to look up. When omitted, every generation type is checked. | (optional) defaults to undefined|
 
 
 ### Return type
