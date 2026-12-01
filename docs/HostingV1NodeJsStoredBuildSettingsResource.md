@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **string** | The package.json script that builds the application | [default to undefined]
 **entry_file** | **string** | The main entry point file for the application | [default to undefined]
 **package_manager** | **string** | Package manager used to install dependencies | [default to undefined]
+**runtime** | **string** | JavaScript runtime that runs the application, applied on the next build | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: HostingV1NodeJsStoredBuildSettingsResource = {
     build_script,
     entry_file,
     package_manager,
+    runtime,
 };
 ```
 

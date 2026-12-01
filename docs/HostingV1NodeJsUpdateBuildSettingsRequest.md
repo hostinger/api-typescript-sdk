@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **string** | The package.json script that builds the application | [optional] [default to undefined]
 **entry_file** | **string** | The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types) | [optional] [default to undefined]
 **package_manager** | **string** | Package manager used to install dependencies | [optional] [default to undefined]
+**runtime** | **string** | JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). | [optional] [default to undefined]
 
 ## Example
 
@@ -26,6 +27,7 @@ const instance: HostingV1NodeJsUpdateBuildSettingsRequest = {
     build_script,
     entry_file,
     package_manager,
+    runtime,
 };
 ```
 

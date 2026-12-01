@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **string** | Build script that will be ran to build the application | [default to undefined]
 **entry_file** | **string** | The main entry point file for the application | [optional] [default to undefined]
 **package_manager** | **string** | Package manager | [optional] [default to undefined]
+**runtime** | **string** | JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). | [optional] [default to undefined]
 **source_type** | **string** | Where the files come from: &#x60;archive&#x60; (an uploaded archive on the website) or &#x60;git&#x60; (a branch of a repository reachable through a Git installation). | [default to undefined]
 **source_options** | [**HostingV1NodeJsStartBuildRequestSourceOptions**](HostingV1NodeJsStartBuildRequestSourceOptions.md) |  | [default to undefined]
 
@@ -28,6 +29,7 @@ const instance: HostingV1NodeJsStartBuildRequest = {
     build_script,
     entry_file,
     package_manager,
+    runtime,
     source_type,
     source_options,
 };

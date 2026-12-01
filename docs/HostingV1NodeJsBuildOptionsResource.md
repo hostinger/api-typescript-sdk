@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **string** | The npm script to run to build the application | [default to undefined]
 **entry_file** | **string** | The main entry point file for the application | [default to undefined]
 **package_manager** | **string** | Package manager | [default to undefined]
+**runtime** | **string** | JavaScript runtime that runs the application built by this build | [optional] [default to undefined]
 **source_type** | **string** | Source type for the build | [default to undefined]
 **source_options** | [**HostingV1NodeJsSourceOptionsResource**](HostingV1NodeJsSourceOptionsResource.md) |  | [default to undefined]
 
@@ -28,6 +29,7 @@ const instance: HostingV1NodeJsBuildOptionsResource = {
     build_script,
     entry_file,
     package_manager,
+    runtime,
     source_type,
     source_options,
 };
