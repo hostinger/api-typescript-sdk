@@ -48,7 +48,7 @@ export class Configuration {
         this.baseOptions = {
             ...param.baseOptions,
             headers: {
-                'User-Agent': "hostinger-typescript-sdk/5.5.0",
+                'User-Agent': "hostinger-typescript-sdk/5.5.1",
                 ...param.baseOptions?.headers,
             },
         };
