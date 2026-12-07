@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **subscribers_limit** | **number** |  | [optional] [default to undefined]
 **emails_monthly_limit** | **number** |  | [optional] [default to undefined]
 **ai_messages_additional** | **number** |  | [optional] [default to undefined]
+**profiles_limit** | **number** | Maximum number of profiles the plan can hold. | [optional] [default to undefined]
 
 ## Example
 
@@ -20,6 +21,7 @@ const instance: ReachV1ProfilesProfileResourceLimits = {
     subscribers_limit,
     emails_monthly_limit,
     ai_messages_additional,
+    profiles_limit,
 };
 ```
 

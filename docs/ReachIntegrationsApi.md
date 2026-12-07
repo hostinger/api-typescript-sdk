@@ -15,7 +15,7 @@ All URIs are relative to *https://developers.hostinger.com*
 # **connectAIWebsiteBuilderSiteV1**
 > CommonSuccessEmptyResource connectAIWebsiteBuilderSiteV1(reachV1WebsitesWebsiteBuilderConnectRequest)
 
-Connect an AI Website Builder site the customer built manually to the profile, so its subscribers flow into Reach.  Fails with not found when the customer owns no AI Website Builder site with that domain. Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a site to another plan, disconnect it from the old profile first - and with `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site. The eCommerce store selling on the site, if it is not connected anywhere, is connected too. WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
+Connect an AI Website Builder site the customer built manually to the profile, so its subscribers flow into Reach.  Fails with not found when the customer owns no AI Website Builder site with that domain. Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another of the customer\'s profiles - to move it, disconnect it from that profile first - with `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder site. The eCommerce store selling on the site, if it is not connected anywhere, is connected too. WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 
 ### Example
 
@@ -65,6 +65,7 @@ const { status, data } = await apiInstance.connectAIWebsiteBuilderSiteV1(
 |-------------|-------------|------------------|
 |**200** | Success empty response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 |**422** | Validation error response |  -  |
 |**500** | Error response |  -  |
 
@@ -73,7 +74,7 @@ const { status, data } = await apiInstance.connectAIWebsiteBuilderSiteV1(
 # **connectEcommerceStoreV1**
 > ReachV1StoresConnectionResource connectEcommerceStoreV1()
 
-Connect one of the customer\'s eCommerce stores to the profile, so Reach receives its customers and orders.  Take `store_id` from the list eCommerce stores endpoint. Fails with not found (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer\'s own stores, also when the eCommerce service cannot be reached. Fails with a conflict (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this profile already has a store - to move a store to another plan, disconnect it from the profile that holds it first.
+Connect one of the customer\'s eCommerce stores to the profile, so Reach receives its customers and orders.  Take `store_id` from the list eCommerce stores endpoint. Fails with not found (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer\'s own stores, also when the eCommerce service cannot be reached. Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer\'s profiles - to move it, disconnect it from that profile first - and with a conflict (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another customer has this store.
 
 ### Example
 

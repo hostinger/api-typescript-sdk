@@ -5,6 +5,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**connectSendingDomainV1**](#connectsendingdomainv1) | **POST** /api/reach/v1/profiles/{profileUuid}/domains | Connect sending domain|
+|[**createProfileV1**](#createprofilev1) | **POST** /api/reach/v1/profiles | Create profile|
 |[**deleteSendingDomainV1**](#deletesendingdomainv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/domains | Delete sending domain|
 |[**getConnectedSendingDomainV1**](#getconnectedsendingdomainv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains | Get connected sending domain|
 |[**getProfileDomainDNSStatusV1**](#getprofiledomaindnsstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status|
@@ -12,12 +13,13 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**getRemainingPlanLimitsV1**](#getremainingplanlimitsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits|
 |[**listPlanFeatureAccessV1**](#listplanfeatureaccessv1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access|
 |[**listProfilesV1**](#listprofilesv1) | **GET** /api/reach/v1/profiles | List Profiles|
+|[**renameProfileV1**](#renameprofilev1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile|
 |[**updateProfileSettingsV1**](#updateprofilesettingsv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings|
 
 # **connectSendingDomainV1**
 > CommonSuccessEmptyResource connectSendingDomainV1(reachV1ProfilesDomainsConnectRequest)
 
-Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; complete the verification in Reach, then retry. Returns `422` when the profile or another profile already has the domain, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
+Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; complete the verification in Reach, then retry. Returns `409` (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer\'s profiles has the domain - to move it, delete it from that profile first. Returns `422` when this profile already has a domain, another customer has it, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
 
 ### Example
 
@@ -69,6 +71,61 @@ const { status, data } = await apiInstance.connectSendingDomainV1(
 |**401** | Unauthenticated response |  -  |
 |**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 |**422** | Validation error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createProfileV1**
+> ReachV1ProfilesCreatedProfileResource createProfileV1(reachV1ProfilesCreateRequest)
+
+Create a new empty profile (workspace) on one of the customer\'s Reach plans.  Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use this when the customer wants a separate workspace, or when every existing profile is already used by another site, store or sending domain. Returns the new profile\'s `uuid`, which the other Reach endpoints take as `profileUuid`.  Fails with forbidden when the plan is not active or the API token is limited to one profile, with not found when the plan is not the customer\'s, and with `422` when the plan already has the maximum number of profiles. The new profile has no contacts, sending domain, connected site or store - connect them with the connect endpoints. Profiles cannot be deleted through the API.
+
+### Example
+
+```typescript
+import {
+    ReachProfilesApi,
+    Configuration,
+    ReachV1ProfilesCreateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachProfilesApi(configuration);
+
+let reachV1ProfilesCreateRequest: ReachV1ProfilesCreateRequest; //
+
+const { status, data } = await apiInstance.createProfileV1(
+    reachV1ProfilesCreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **reachV1ProfilesCreateRequest** | **ReachV1ProfilesCreateRequest**|  | |
+
+
+### Return type
+
+**ReachV1ProfilesCreatedProfileResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -399,7 +456,7 @@ const { status, data } = await apiInstance.listPlanFeatureAccessV1(
 # **listProfilesV1**
 > Array<ReachV1ProfilesProfileResource> listProfilesV1()
 
-This endpoint returns all profiles available to the client, including their basic information.
+This endpoint returns all profiles available to the client, including their basic information.  Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with the plan\'s `resource_id`; to rename one, use the rename profile endpoint.
 
 ### Example
 
@@ -437,6 +494,64 @@ This endpoint does not have any parameters.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **renameProfileV1**
+> CommonSuccessEmptyResource renameProfileV1(reachV1ProfilesUpdateRequest)
+
+Rename a profile (workspace).  Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the customer: it does not change the profile\'s sending domain, brand details, connected sites, store or contacts. To change the brand details use the update profile settings endpoint. Fails with not found when the profile is not the customer\'s.
+
+### Example
+
+```typescript
+import {
+    ReachProfilesApi,
+    Configuration,
+    ReachV1ProfilesUpdateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachProfilesApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+let reachV1ProfilesUpdateRequest: ReachV1ProfilesUpdateRequest; //
+
+const { status, data } = await apiInstance.renameProfileV1(
+    profileUuid,
+    reachV1ProfilesUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **reachV1ProfilesUpdateRequest** | **ReachV1ProfilesUpdateRequest**|  | |
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**CommonSuccessEmptyResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success empty response |  -  |
+|**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **uuid** | **string** |  | [optional] [default to undefined]
+**name** | **string** | Name shown to the customer, set when creating or renaming the profile. | [optional] [default to undefined]
 **domain** | **string** |  | [optional] [default to undefined]
 **created_at** | **string** |  | [optional] [default to undefined]
 **updated_at** | **string** |  | [optional] [default to undefined]
@@ -17,6 +18,7 @@ import { ReachV1ProfilesProfileResourceProfilesInner } from '@hostinger/sdk';
 
 const instance: ReachV1ProfilesProfileResourceProfilesInner = {
     uuid,
+    name,
     domain,
     created_at,
     updated_at,
