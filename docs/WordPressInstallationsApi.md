@@ -534,9 +534,9 @@ const { status, data } = await apiInstance.showWordPressCoreVersionV1(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateWordPressCoreV1**
-> CommonSuccessEmptyResource updateWordPressCoreV1(wordPressV1InstallationsUpdateInstallationRequest)
+> HostingV1JobsAcceptedJobResource updateWordPressCoreV1(wordPressV1InstallationsUpdateInstallationRequest)
 
-Update the WordPress core for the specified installation (minor update or a specific version).  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: a successful response only means the update job has been queued.
+Update the WordPress core for the specified installation (minor update or a specific version).  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a core update of the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -572,7 +572,7 @@ const { status, data } = await apiInstance.updateWordPressCoreV1(
 
 ### Return type
 
-**CommonSuccessEmptyResource**
+**HostingV1JobsAcceptedJobResource**
 
 ### Authorization
 
@@ -587,9 +587,10 @@ const { status, data } = await apiInstance.updateWordPressCoreV1(
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | Success empty response |  -  |
+|**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
