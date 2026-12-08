@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **string** | The npm script to run to build the application | [default to undefined]
 **entry_file** | **string** | The main entry point file for the application | [default to undefined]
 **package_manager** | **string** | Package manager | [default to undefined]
+**runtime** | **string** | JavaScript runtime detected for the application | [optional] [default to undefined]
 **available_scripts** | **Array&lt;string&gt;** | The scripts configured in the package.json file | [default to undefined]
 
 ## Example
@@ -27,6 +28,7 @@ const instance: HostingV1NodeJsBuildSettingsResource = {
     build_script,
     entry_file,
     package_manager,
+    runtime,
     available_scripts,
 };
 ```
