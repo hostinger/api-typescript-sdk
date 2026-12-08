@@ -6,6 +6,9 @@ All URIs are relative to *https://developers.hostinger.com*
 |------------- | ------------- | -------------|
 |[**getApplicationSettingsV1**](#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings|
 |[**listApplicationsV1**](#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications|
+|[**restartApplicationV1**](#restartapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application|
+|[**startApplicationV1**](#startapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application|
+|[**stopApplicationV1**](#stopapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application|
 
 # **getApplicationSettingsV1**
 > ManagedAppsV1ApplicationApplicationSettingsResource getApplicationSettingsV1()
@@ -112,6 +115,177 @@ const { status, data } = await apiInstance.listApplicationsV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **restartApplicationV1**
+> ManagedAppsV1ActionActionResource restartApplicationV1()
+
+Restart an installed app\'s containers on its virtual machine. The containers are kept, so changes to the .env or images are not applied; save the settings or update the app for that. The virtual machine must be running.  The action finishes once the app is ready to use, which can take a few minutes. Follow it with the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+
+const { status, data } = await apiInstance.restartApplicationV1(
+    virtualMachineId,
+    projectName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startApplicationV1**
+> ManagedAppsV1ActionActionResource startApplicationV1()
+
+Start an installed app\'s stopped containers on its virtual machine. The virtual machine must be running.  The action finishes once the app is ready to use, which can take a few minutes. Follow it with the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+
+const { status, data } = await apiInstance.startApplicationV1(
+    virtualMachineId,
+    projectName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **stopApplicationV1**
+> ManagedAppsV1ActionActionResource stopApplicationV1()
+
+Stop an installed app\'s containers on its virtual machine. Files, the .env and data volumes are kept, and a stopped app stays stopped when the virtual machine restarts. The virtual machine must be running.  Follow the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+
+const { status, data } = await apiInstance.stopApplicationV1(
+    virtualMachineId,
+    projectName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**404** | Error response |  -  |
 |**500** | Error response |  -  |
