@@ -6,6 +6,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |------------- | ------------- | -------------|
 |[**checkIfWordPressInstallationsAreValidV1**](#checkifwordpressinstallationsarevalidv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/check-is-valid | Check if WordPress installations are valid|
 |[**deleteWordPressInstallationV1**](#deletewordpressinstallationv1) | **DELETE** /api/hosting/v1/accounts/{username}/wordpress/{software} | Delete WordPress installation|
+|[**deleteWordPressInstallationV2**](#deletewordpressinstallationv2) | **DELETE** /api/hosting/v2/accounts/{username}/wordpress/{software} | Delete WordPress installation|
 |[**detectWordPressInstallationsV1**](#detectwordpressinstallationsv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/detect | Detect WordPress installations|
 |[**getInstallationJWTTokenV1**](#getinstallationjwttokenv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/jwt-token | Get installation JWT token|
 |[**importWordPressWebsiteV1**](#importwordpresswebsitev1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/import | Import WordPress website|
@@ -76,7 +77,7 @@ const { status, data } = await apiInstance.checkIfWordPressInstallationsAreValid
 # **deleteWordPressInstallationV1**
 > CommonSuccessEmptyResource deleteWordPressInstallationV1(wordPressV1InstallationsDeleteInstallationRequest)
 
-Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.  Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
 ### Example
 
@@ -130,6 +131,68 @@ const { status, data } = await apiInstance.deleteWordPressInstallationV1(
 |**200** | Success empty response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deleteWordPressInstallationV2**
+> HostingV1JobsAcceptedJobResource deleteWordPressInstallationV2(wordPressV1InstallationsDeleteInstallationRequest)
+
+Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the deletion is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deletion of the same installation is already queued or running. Poll that job until it finishes, then retry the request.  The deletion job fails if another change to the installation, such as a core update, is still running. Wait for that job to finish, then retry the deletion.
+
+### Example
+
+```typescript
+import {
+    WordPressInstallationsApi,
+    Configuration,
+    WordPressV1InstallationsDeleteInstallationRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new WordPressInstallationsApi(configuration);
+
+let username: string; // (default to undefined)
+let software: string; //WordPress installation (software) identifier (default to undefined)
+let wordPressV1InstallationsDeleteInstallationRequest: WordPressV1InstallationsDeleteInstallationRequest; //
+
+const { status, data } = await apiInstance.deleteWordPressInstallationV2(
+    username,
+    software,
+    wordPressV1InstallationsDeleteInstallationRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **wordPressV1InstallationsDeleteInstallationRequest** | **WordPressV1InstallationsDeleteInstallationRequest**|  | |
+| **username** | [**string**] |  | defaults to undefined|
+| **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
+
+
+### Return type
+
+**HostingV1JobsAcceptedJobResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

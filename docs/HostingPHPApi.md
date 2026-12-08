@@ -10,6 +10,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**updatePHPExtensionsV1**](#updatephpextensionsv1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/extensions | Update PHP extensions|
 |[**updatePHPOptionsV1**](#updatephpoptionsv1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/options | Update PHP options|
 |[**updatePHPVersionV1**](#updatephpversionv1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/version | Update PHP version|
+|[**updatePHPVersionV2**](#updatephpversionv2) | **PATCH** /api/hosting/v2/accounts/{username}/websites/{domain}/php/version | Update PHP version|
 
 # **getPHPDetailsV1**
 > HostingV1PhpPhpDetailsResource getPHPDetailsV1()
@@ -304,7 +305,7 @@ const { status, data } = await apiInstance.updatePHPOptionsV1(
 # **updatePHPVersionV1**
 > CommonSuccessEmptyResource updatePHPVersionV1(hostingV1PhpUpdatePhpVersionRequest)
 
-Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.
+Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.  Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.
 
 ### Example
 
@@ -358,6 +359,68 @@ const { status, data } = await apiInstance.updatePHPVersionV1(
 |**200** | Success empty response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updatePHPVersionV2**
+> HostingV1JobsAcceptedJobResource updatePHPVersionV2(hostingV1PhpUpdatePhpVersionRequest)
+
+Changes the PHP version of the website.  Use the Get PHP details endpoint to see the versions available for the website.  This operation is asynchronous: the 202 response means the change is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a PHP version change of the same website is already queued or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+```typescript
+import {
+    HostingPHPApi,
+    Configuration,
+    HostingV1PhpUpdatePhpVersionRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HostingPHPApi(configuration);
+
+let username: string; // (default to undefined)
+let domain: string; //Domain name (default to undefined)
+let hostingV1PhpUpdatePhpVersionRequest: HostingV1PhpUpdatePhpVersionRequest; //
+
+const { status, data } = await apiInstance.updatePHPVersionV2(
+    username,
+    domain,
+    hostingV1PhpUpdatePhpVersionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **hostingV1PhpUpdatePhpVersionRequest** | **HostingV1PhpUpdatePhpVersionRequest**|  | |
+| **username** | [**string**] |  | defaults to undefined|
+| **domain** | [**string**] | Domain name | defaults to undefined|
+
+
+### Return type
+
+**HostingV1JobsAcceptedJobResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
