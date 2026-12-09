@@ -305,7 +305,7 @@ const { status, data } = await apiInstance.getFormDetailsV1(
 # **listFormsV1**
 > ReachListFormsV1200Response listFormsV1()
 
-Get a paginated list of the signup forms in a profile.  Each form carries a reference to the template that renders it. Get the form details for a directly usable template URL and for the tags the form puts on the contacts it captures.
+Get a paginated list of the signup forms in a profile.  Each form carries a reference to the template that renders it. Get the form details for a directly usable template URL and for the tags the form puts on the contacts it captures.  Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each popup\'s `variant` and the `websites` it shows on.
 
 ### Example
 
@@ -322,12 +322,14 @@ let profileUuid: string; //Profile uuid parameter (default to undefined)
 let page: number; //Page number (optional) (default to undefined)
 let perPage: number; //Number of items per page (optional) (default to 25)
 let status: 'active' | 'paused' | 'draft'; //Return only forms with this status. (optional) (default to undefined)
+let type: 'form' | 'popup'; //Return only forms of this type. Defaults to `form`. (optional) (default to 'form')
 
 const { status, data } = await apiInstance.listFormsV1(
     profileUuid,
     page,
     perPage,
-    status
+    status,
+    type
 );
 ```
 
@@ -339,6 +341,7 @@ const { status, data } = await apiInstance.listFormsV1(
 | **page** | [**number**] | Page number | (optional) defaults to undefined|
 | **perPage** | [**number**] | Number of items per page | (optional) defaults to 25|
 | **status** | [**&#39;active&#39; | &#39;paused&#39; | &#39;draft&#39;**]**Array<&#39;active&#39; &#124; &#39;paused&#39; &#124; &#39;draft&#39;>** | Return only forms with this status. | (optional) defaults to undefined|
+| **type** | [**&#39;form&#39; | &#39;popup&#39;**]**Array<&#39;form&#39; &#124; &#39;popup&#39;>** | Return only forms of this type. Defaults to &#x60;form&#x60;. | (optional) defaults to 'form'|
 
 
 ### Return type

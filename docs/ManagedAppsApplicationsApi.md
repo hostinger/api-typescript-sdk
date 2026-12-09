@@ -5,11 +5,13 @@ All URIs are relative to *https://developers.hostinger.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**deleteApplicationV1**](#deleteapplicationv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application|
+|[**deployApplicationV1**](#deployapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy | Deploy application|
 |[**getApplicationContainersV1**](#getapplicationcontainersv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers|
 |[**getApplicationLogsV1**](#getapplicationlogsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs|
 |[**getApplicationSettingsV1**](#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings|
 |[**listApplicationsV1**](#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications|
 |[**restartApplicationV1**](#restartapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application|
+|[**runApplicationActionV1**](#runapplicationactionv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} | Run application action|
 |[**saveApplicationSettingsV1**](#saveapplicationsettingsv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy | Save application settings|
 |[**startApplicationV1**](#startapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application|
 |[**stopApplicationV1**](#stopapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application|
@@ -66,6 +68,68 @@ const { status, data } = await apiInstance.deleteApplicationV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deployApplicationV1**
+> ManagedAppsV1ActionActionResource deployApplicationV1()
+
+Deploy a catalog app on a Managed apps virtual machine that has no app, or redeploy the installed app with a new .env. A virtual machine runs one app, so do not deploy a different app next to the installed one: to switch apps, change the virtual machine\'s app instead. A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value keeps the current one on a redeploy and is refused on a new install.  Follow the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration,
+    ManagedAppsV1ApplicationDeployRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let catalogApplicationId: number; //Catalog app ID (default to undefined)
+let managedAppsV1ApplicationDeployRequest: ManagedAppsV1ApplicationDeployRequest; // (optional)
+
+const { status, data } = await apiInstance.deployApplicationV1(
+    virtualMachineId,
+    catalogApplicationId,
+    managedAppsV1ApplicationDeployRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **managedAppsV1ApplicationDeployRequest** | **ManagedAppsV1ApplicationDeployRequest**|  | |
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **catalogApplicationId** | [**number**] | Catalog app ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**404** | Error response |  -  |
 |**500** | Error response |  -  |
@@ -348,6 +412,71 @@ const { status, data } = await apiInstance.restartApplicationV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **runApplicationActionV1**
+> { [key: string]: any; } runApplicationActionV1()
+
+Run one action inside an installed app and get the app\'s answer, within about 45 seconds.  - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,   `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,   `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,   `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`. - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`. - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in. - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner\'s new sign-in;   the app is redeployed with it). - Paperclip: `gateway.status`.  `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running; other actions need a running virtual machine. A change waits up to 5 seconds for another change to the same app to finish.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration,
+    ManagedAppsV1ApplicationRunActionRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+let applicationAction: string; //Name of the app action, such as `gateway.status` or `channels.telegram.pairing.approve` (default to undefined)
+let managedAppsV1ApplicationRunActionRequest: ManagedAppsV1ApplicationRunActionRequest; // (optional)
+
+const { status, data } = await apiInstance.runApplicationActionV1(
+    virtualMachineId,
+    projectName,
+    applicationAction,
+    managedAppsV1ApplicationRunActionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **managedAppsV1ApplicationRunActionRequest** | **ManagedAppsV1ApplicationRunActionRequest**|  | |
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+| **applicationAction** | [**string**] | Name of the app action, such as &#x60;gateway.status&#x60; or &#x60;channels.telegram.pairing.approve&#x60; | defaults to undefined|
+
+
+### Return type
+
+**{ [key: string]: any; }**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**404** | Error response |  -  |
 |**500** | Error response |  -  |
