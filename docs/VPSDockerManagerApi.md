@@ -18,7 +18,7 @@ All URIs are relative to *https://developers.hostinger.com*
 # **createNewProjectV1**
 > VPSV1ActionActionResource createNewProjectV1(vPSV1VirtualMachineDockerManagerUpRequest)
 
-Deploy new project from docker-compose.yaml contents or download contents from URL.   URL can be Github repository url in format https://github.com/[user]/[repo] and it will be automatically resolved to docker-compose.yaml file in master branch. Any other URL provided must return docker-compose.yaml file contents.  If project with the same name already exists, existing project will be replaced.
+Deploy new project from docker-compose.yaml contents or download contents from URL.   URL can be Github repository url in format https://github.com/[user]/[repo] and it will be automatically resolved to docker-compose.yaml file in master branch. Any other URL provided must return docker-compose.yaml file contents.  If project with the same name already exists, existing project will be replaced.  Images must be prebuilt: services with a `build` section are not supported and fail to deploy. Use `image` instead.  This operation is asynchronous and returns an action. A `success` action does not yet guarantee that the containers are running: after the action finishes, check the project with the `Get project containers` endpoint. An empty container list means the deploy failed.
 
 ### Example
 
