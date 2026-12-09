@@ -5,6 +5,8 @@ All URIs are relative to *https://developers.hostinger.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**deleteApplicationV1**](#deleteapplicationv1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application|
+|[**getApplicationContainersV1**](#getapplicationcontainersv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers|
+|[**getApplicationLogsV1**](#getapplicationlogsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs|
 |[**getApplicationSettingsV1**](#getapplicationsettingsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings|
 |[**listApplicationsV1**](#listapplicationsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications|
 |[**restartApplicationV1**](#restartapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application|
@@ -64,6 +66,120 @@ const { status, data } = await apiInstance.deleteApplicationV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getApplicationContainersV1**
+> Array<ManagedAppsV1ApplicationContainerResource> getApplicationContainersV1()
+
+Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`. The main service decides whether the app is ready; other services never fail an app action. The virtual machine must be running.  Use this endpoint to find which service keeps an app from working.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+
+const { status, data } = await apiInstance.getApplicationContainersV1(
+    virtualMachineId,
+    projectName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+
+
+### Return type
+
+**Array<ManagedAppsV1ApplicationContainerResource>**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getApplicationLogsV1**
+> Array<ManagedAppsV1ApplicationLogResource> getApplicationLogsV1()
+
+Read the last 300 log lines of every container of an installed app, grouped by container and oldest first. When the logs are too large, a container keeps only its most recent lines behind a truncation notice; when Docker could not read them, an `[error]` item says why. The virtual machine must be running.  Use this endpoint to find out why an app does not start or misbehaves.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsApplicationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsApplicationsApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let projectName: string; //Docker Compose project name of the installed app (default to undefined)
+
+const { status, data } = await apiInstance.getApplicationLogsV1(
+    virtualMachineId,
+    projectName
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+| **projectName** | [**string**] | Docker Compose project name of the installed app | defaults to undefined|
+
+
+### Return type
+
+**Array<ManagedAppsV1ApplicationLogResource>**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**404** | Error response |  -  |
 |**500** | Error response |  -  |
