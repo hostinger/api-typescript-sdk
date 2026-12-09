@@ -7,8 +7,10 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**deleteGitAutoDeploymentSettingsV1**](#deletegitautodeploymentsettingsv1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Delete Git auto-deployment settings|
 |[**deployWebsiteGitRepositoryV1**](#deploywebsitegitrepositoryv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy | Deploy website Git repository|
 |[**generateGitSSHKeyV1**](#generategitsshkeyv1) | **POST** /api/hosting/v1/accounts/{username}/git/ssh-key | Generate Git SSH key|
+|[**getGitAutoDeploymentLogsV1**](#getgitautodeploymentlogsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs | Get Git auto-deployment logs|
 |[**getGitAutoDeploymentSettingsV1**](#getgitautodeploymentsettingsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Get Git auto-deployment settings|
 |[**getGitSSHPublicKeyV1**](#getgitsshpublickeyv1) | **GET** /api/hosting/v1/accounts/{username}/git/ssh-key | Get Git SSH public key|
+|[**listGitAutoDeploymentsV1**](#listgitautodeploymentsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments | List Git auto-deployments|
 |[**listGitInstallationRepositoriesV1**](#listgitinstallationrepositoriesv1) | **GET** /api/hosting/v1/git/installations/{uuid}/repositories | List Git installation repositories|
 |[**listGitInstallationsV1**](#listgitinstallationsv1) | **GET** /api/hosting/v1/git/installations | List Git installations|
 |[**listWebsiteGitRepositoriesV1**](#listwebsitegitrepositoriesv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories | List website Git repositories|
@@ -185,6 +187,67 @@ const { status, data } = await apiInstance.generateGitSSHKeyV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getGitAutoDeploymentLogsV1**
+> HostingV1GitGitAutoDeploymentLogsResource getGitAutoDeploymentLogsV1()
+
+Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a deployment failed to see which step broke. `logs` is null when no log is available for the deployment.  Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute (429 above that). To wait for a deployment, poll `List Git auto-deployments` and read the log once `state` is `failed`.
+
+### Example
+
+```typescript
+import {
+    HostingGitApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HostingGitApi(configuration);
+
+let username: string; // (default to undefined)
+let domain: string; //Domain name (default to undefined)
+let uuid: string; //Auto-deployment UUID from `List Git auto-deployments` (default to undefined)
+
+const { status, data } = await apiInstance.getGitAutoDeploymentLogsV1(
+    username,
+    domain,
+    uuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **domain** | [**string**] | Domain name | defaults to undefined|
+| **uuid** | [**string**] | Auto-deployment UUID from &#x60;List Git auto-deployments&#x60; | defaults to undefined|
+
+
+### Return type
+
+**HostingV1GitGitAutoDeploymentLogsResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**404** | Error response |  -  |
+|**429** | Error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getGitAutoDeploymentSettingsV1**
 > HostingV1GitGitAutoDeploymentSettingsResource getGitAutoDeploymentSettingsV1()
 
@@ -289,6 +352,72 @@ const { status, data } = await apiInstance.getGitSSHPublicKeyV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listGitAutoDeploymentsV1**
+> HostingListGitAutoDeploymentsV1200Response listGitAutoDeploymentsV1()
+
+Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment settings with `is_enabled` true starts one, and so does every push to the configured branch. A deployment is listed once it starts, which can take a few minutes.  `state` is `deploying`, then `completed` or `failed` with `error_message`; `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A deployment started by saving the settings has no commit: match it by `created_at`.  Node.js websites, including headless ones with build settings, and Website Builder websites get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+
+### Example
+
+```typescript
+import {
+    HostingGitApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HostingGitApi(configuration);
+
+let username: string; // (default to undefined)
+let domain: string; //Domain name (default to undefined)
+let page: number; //Page number (optional) (default to undefined)
+let perPage: number; //Number of items per page (optional) (default to 25)
+let states: Array<'deploying' | 'completed' | 'failed'>; //Only deployments in these states. Accepts a comma-separated list. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.listGitAutoDeploymentsV1(
+    username,
+    domain,
+    page,
+    perPage,
+    states
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **domain** | [**string**] | Domain name | defaults to undefined|
+| **page** | [**number**] | Page number | (optional) defaults to undefined|
+| **perPage** | [**number**] | Number of items per page | (optional) defaults to 25|
+| **states** | **Array<&#39;deploying&#39; &#124; &#39;completed&#39; &#124; &#39;failed&#39;>** | Only deployments in these states. Accepts a comma-separated list. | (optional) defaults to undefined|
+
+
+### Return type
+
+**HostingListGitAutoDeploymentsV1200Response**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 
@@ -465,7 +594,7 @@ const { status, data } = await apiInstance.listWebsiteGitRepositoriesV1(
 # **updateGitAutoDeploymentSettingsV1**
 > CommonSuccessEmptyResource updateGitAutoDeploymentSettingsV1(hostingV1GitUpdateGitAutoDeploymentSettingsRequest)
 
-Creates or replaces the Git auto-deployment settings of the website: repository, branch, the directory under the document root to deploy into, and `is_enabled`. Send the full set; `is_enabled` defaults to true and `directory` to the document root. `installation_uuid` must be an installation from `List Git installations` that belongs to the same customer as the website.  For PHP and static websites, saving with `is_enabled` true deploys the branch right away and every later push to that branch deploys again. For Node.js and Website Builder websites saving does not clone anything. On a Node.js website start the first deploy with `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build settings stored for the website.
+Creates or replaces the Git auto-deployment settings of the website: repository, branch, the directory under the document root to deploy into, and `is_enabled`. Send the full set; `is_enabled` defaults to true and `directory` to the document root. `installation_uuid` must be an installation from `List Git installations` that belongs to the same customer as the website.  For PHP and static websites, saving with `is_enabled` true deploys the branch right away and every later push to that branch deploys again. Follow each deployment with `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone anything. On a Node.js website start the first deploy with `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build settings stored for the website.
 
 ### Example
 
