@@ -7,6 +7,8 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**createAIRouterAPIKeyV1**](#createairouterapikeyv1) | **POST** /api/ai-router/v1/keys | Create AI Router API key|
 |[**deleteAIRouterAPIKeyV1**](#deleteairouterapikeyv1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key|
 |[**getAIRouterAPIKeysV1**](#getairouterapikeysv1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys|
+|[**revealAIRouterAPIKeyV1**](#revealairouterapikeyv1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key|
+|[**rotateAIRouterAPIKeyV1**](#rotateairouterapikeyv1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key|
 |[**setAIRouterAPIKeyLimitsV1**](#setairouterapikeylimitsv1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits|
 
 # **createAIRouterAPIKeyV1**
@@ -160,6 +162,114 @@ This endpoint does not have any parameters.
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revealAIRouterAPIKeyV1**
+> AIRouterV1KeyKeySecretResource revealAIRouterAPIKeyV1()
+
+Retrieve the plaintext value of a specified AI Router API key in `api_key`.  Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.  Use this endpoint to copy an existing key into another application or integration.
+
+### Example
+
+```typescript
+import {
+    AIRouterAPIKeysApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new AIRouterAPIKeysApi(configuration);
+
+let keyId: number; //AI Router API key ID (default to undefined)
+
+const { status, data } = await apiInstance.revealAIRouterAPIKeyV1(
+    keyId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **keyId** | [**number**] | AI Router API key ID | defaults to undefined|
+
+
+### Return type
+
+**AIRouterV1KeyKeySecretResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rotateAIRouterAPIKeyV1**
+> AIRouterV1KeyKeySecretResource rotateAIRouterAPIKeyV1()
+
+Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.  The current key stops working immediately: every request made with it is rejected from then on. This cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in `api_key`; update every application that used the old key.  Use this endpoint to replace a key that may have leaked.
+
+### Example
+
+```typescript
+import {
+    AIRouterAPIKeysApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new AIRouterAPIKeysApi(configuration);
+
+let keyId: number; //AI Router API key ID (default to undefined)
+
+const { status, data } = await apiInstance.rotateAIRouterAPIKeyV1(
+    keyId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **keyId** | [**number**] | AI Router API key ID | defaults to undefined|
+
+
+### Return type
+
+**AIRouterV1KeyKeySecretResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
