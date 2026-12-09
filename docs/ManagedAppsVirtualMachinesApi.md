@@ -8,6 +8,9 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**getVirtualMachineMetricsV1**](#getvirtualmachinemetricsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics|
 |[**getVirtualMachineV1**](#getvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine|
 |[**listVirtualMachinesV1**](#listvirtualmachinesv1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines|
+|[**powerOnVirtualMachineV1**](#poweronvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine|
+|[**rebootVirtualMachineV1**](#rebootvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Reboot virtual machine|
+|[**setVirtualMachineRootPasswordV1**](#setvirtualmachinerootpasswordv1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password|
 |[**setupVirtualMachineV1**](#setupvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine|
 
 # **changeVirtualMachineApplicationV1**
@@ -223,6 +226,173 @@ This endpoint does not have any parameters.
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **powerOnVirtualMachineV1**
+> ManagedAppsV1ActionActionResource powerOnVirtualMachineV1()
+
+Start a stopped Managed apps virtual machine. Its apps start with it.  Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsVirtualMachinesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsVirtualMachinesApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+
+const { status, data } = await apiInstance.powerOnVirtualMachineV1(
+    virtualMachineId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rebootVirtualMachineV1**
+> ManagedAppsV1ActionActionResource rebootVirtualMachineV1()
+
+Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first, so work they have not saved is lost. A stopped virtual machine is started.  Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsVirtualMachinesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsVirtualMachinesApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+
+const { status, data } = await apiInstance.rebootVirtualMachineV1(
+    virtualMachineId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setVirtualMachineRootPasswordV1**
+> ManagedAppsV1ActionActionResource setVirtualMachineRootPasswordV1(managedAppsV1VirtualMachineRootPasswordUpdateRequest)
+
+Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running. A password that does not meet the rules, or that appears in known data leaks, is refused before anything changes.  Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsVirtualMachinesApi,
+    Configuration,
+    ManagedAppsV1VirtualMachineRootPasswordUpdateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsVirtualMachinesApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let managedAppsV1VirtualMachineRootPasswordUpdateRequest: ManagedAppsV1VirtualMachineRootPasswordUpdateRequest; //
+
+const { status, data } = await apiInstance.setVirtualMachineRootPasswordV1(
+    virtualMachineId,
+    managedAppsV1VirtualMachineRootPasswordUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **managedAppsV1VirtualMachineRootPasswordUpdateRequest** | **ManagedAppsV1VirtualMachineRootPasswordUpdateRequest**|  | |
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
