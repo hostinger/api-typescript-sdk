@@ -4,9 +4,70 @@ All URIs are relative to *https://developers.hostinger.com*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**changeVirtualMachineApplicationV1**](#changevirtualmachineapplicationv1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application|
 |[**getVirtualMachineMetricsV1**](#getvirtualmachinemetricsv1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics|
 |[**getVirtualMachineV1**](#getvirtualmachinev1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine|
 |[**listVirtualMachinesV1**](#listvirtualmachinesv1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines|
+|[**setupVirtualMachineV1**](#setupvirtualmachinev1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine|
+
+# **changeVirtualMachineApplicationV1**
+> ManagedAppsV1ActionActionResource changeVirtualMachineApplicationV1(managedAppsV1VirtualMachineRecreateRequest)
+
+Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.  Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine\'s actions.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsVirtualMachinesApi,
+    Configuration,
+    ManagedAppsV1VirtualMachineRecreateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsVirtualMachinesApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let managedAppsV1VirtualMachineRecreateRequest: ManagedAppsV1VirtualMachineRecreateRequest; //
+
+const { status, data } = await apiInstance.changeVirtualMachineApplicationV1(
+    virtualMachineId,
+    managedAppsV1VirtualMachineRecreateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **managedAppsV1VirtualMachineRecreateRequest** | **ManagedAppsV1VirtualMachineRecreateRequest**|  | |
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getVirtualMachineMetricsV1**
 > ManagedAppsV1MetricsMetricsResource getVirtualMachineMetricsV1()
@@ -162,6 +223,65 @@ This endpoint does not have any parameters.
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setupVirtualMachineV1**
+> ManagedAppsV1ActionActionResource setupVirtualMachineV1(managedAppsV1VirtualMachineSetupRequest)
+
+Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app. The virtual machine is created first and the app is deployed once it is running; settings the catalog generates are filled in, and the time zone comes from the data center.  Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs as a second action after it, listed in the virtual machine\'s actions.
+
+### Example
+
+```typescript
+import {
+    ManagedAppsVirtualMachinesApi,
+    Configuration,
+    ManagedAppsV1VirtualMachineSetupRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ManagedAppsVirtualMachinesApi(configuration);
+
+let virtualMachineId: string; //Virtual machine ID (default to undefined)
+let managedAppsV1VirtualMachineSetupRequest: ManagedAppsV1VirtualMachineSetupRequest; //
+
+const { status, data } = await apiInstance.setupVirtualMachineV1(
+    virtualMachineId,
+    managedAppsV1VirtualMachineSetupRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **managedAppsV1VirtualMachineSetupRequest** | **ManagedAppsV1VirtualMachineSetupRequest**|  | |
+| **virtualMachineId** | [**string**] | Virtual machine ID | defaults to undefined|
+
+
+### Return type
+
+**ManagedAppsV1ActionActionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
