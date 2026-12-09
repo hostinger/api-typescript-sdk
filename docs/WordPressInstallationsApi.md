@@ -138,7 +138,7 @@ const { status, data } = await apiInstance.deleteWordPressInstallationV1(
 # **deleteWordPressInstallationV2**
 > HostingV1JobsAcceptedJobResource deleteWordPressInstallationV2(wordPressV1InstallationsDeleteInstallationRequest)
 
-Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the deletion is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deletion of the same installation is already queued or running. Poll that job until it finishes, then retry the request.  The deletion job fails if another change to the installation, such as a core update, is still running. Wait for that job to finish, then retry the deletion.
+Delete the specified WordPress installation, with optional file and database removal. This removes all associated components including plugins, themes, staging websites and any other related data.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the deletion is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deletion of the same installation is already queued or running. Poll that job until it finishes, then retry the request.  The deletion job fails if another change to the installation, such as a core update, is still running. Wait for that job to finish, then retry the deletion.
 
 ### Example
 
@@ -192,7 +192,7 @@ const { status, data } = await apiInstance.deleteWordPressInstallationV2(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -599,7 +599,7 @@ const { status, data } = await apiInstance.showWordPressCoreVersionV1(
 # **updateWordPressCoreV1**
 > HostingV1JobsAcceptedJobResource updateWordPressCoreV1(wordPressV1InstallationsUpdateInstallationRequest)
 
-Update the WordPress core for the specified installation (minor update or a specific version).  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a core update of the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Update the WordPress core for the specified installation (minor update or a specific version).  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a core update of the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -653,7 +653,7 @@ const { status, data } = await apiInstance.updateWordPressCoreV1(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

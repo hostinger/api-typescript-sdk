@@ -85,7 +85,7 @@ const { status, data } = await apiInstance.activateWordPressPluginV1(
 # **activateWordPressPluginV2**
 > HostingV1JobsAcceptedJobResource activateWordPressPluginV2(wordPressV1PluginsActivatePluginRequest)
 
-Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the activation is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an activation of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Activate an installed plugin on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the activation is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an activation of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -139,7 +139,7 @@ const { status, data } = await apiInstance.activateWordPressPluginV2(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -322,7 +322,7 @@ const { status, data } = await apiInstance.deployWordPressPluginV1(
 # **deployWordPressPluginV2**
 > HostingV1JobsAcceptedJobResource deployWordPressPluginV2(wordPressV1PluginsDeployPluginRequest)
 
-Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website\'s directory. The plugin will be activated and made available in the WordPress admin panel.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same plugin to the same website is already queued or running. Poll that job until it finishes, then retry the request.
+Deploy a WordPress plugin from an already uploaded directory.  This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website\'s directory. The plugin will be activated and made available in the WordPress admin panel.  This operation is asynchronous: the 202 response means the deploy is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while a deploy of the same plugin to the same website is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -376,7 +376,7 @@ const { status, data } = await apiInstance.deployWordPressPluginV2(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -727,7 +727,7 @@ const { status, data } = await apiInstance.uninstallWordPressPluginsV1(
 # **uninstallWordPressPluginsV2**
 > HostingV1JobsAcceptedJobResource uninstallWordPressPluginsV2(wordPressV1PluginsUninstallPluginsRequest)
 
-Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of plugins on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Uninstall one or more plugins from a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the uninstall is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an uninstall of the same set of plugins on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -781,7 +781,7 @@ const { status, data } = await apiInstance.uninstallWordPressPluginsV2(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -850,7 +850,7 @@ const { status, data } = await apiInstance.updateHostingerWordPressPluginV1(
 # **updateHostingerWordPressPluginV2**
 > HostingV1JobsAcceptedJobResource updateHostingerWordPressPluginV2(wordPressV1PluginsUpdateHostingerPluginRequest)
 
-Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an update of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
+Update a Hostinger plugin to its latest version on a WordPress installation.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  This operation is asynchronous: the 202 response means the update is queued, not finished, and returns a `job_id`. Poll `Get job status` with it every few seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.  Returns 409 with a `job_id` while an update of the same plugin on the same installation is already queued or running. Poll that job until it finishes, then retry the request.
 
 ### Example
 
@@ -904,7 +904,7 @@ const { status, data } = await apiInstance.updateHostingerWordPressPluginV2(
 |**202** | Accepted response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
-|**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+|**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
