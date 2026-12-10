@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**from** | **string** | Source URL on the selected website | [default to undefined]
+**from** | **string** | Source URL on the selected website. Must be a full http or https URL. | [default to undefined]
 **to** | **string** | Destination URL or IP address | [default to undefined]
 
 ## Example
