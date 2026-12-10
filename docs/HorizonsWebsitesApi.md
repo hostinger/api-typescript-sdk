@@ -8,9 +8,12 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**createWebsiteV1**](#createwebsitev1) | **POST** /api/horizons/v1/websites | Create website|
 |[**editWebsiteV1**](#editwebsitev1) | **POST** /api/horizons/v1/websites/{websiteId}/messages | Edit website|
 |[**getWebsiteBuildTaskV1**](#getwebsitebuildtaskv1) | **GET** /api/horizons/v1/websites/{websiteId}/tasks/{taskId} | Get website build task|
+|[**getWebsiteDownloadV1**](#getwebsitedownloadv1) | **GET** /api/horizons/v1/websites/{websiteId}/downloads/current | Get website download|
 |[**getWebsiteListV1**](#getwebsitelistv1) | **GET** /api/horizons/v1/websites | Get website list|
 |[**getWebsiteV1**](#getwebsitev1) | **GET** /api/horizons/v1/websites/{websiteId} | Get website|
+|[**listWebsiteBackupsV1**](#listwebsitebackupsv1) | **GET** /api/horizons/v1/websites/{websiteId}/backups | List website backups|
 |[**publishWebsiteV1**](#publishwebsitev1) | **POST** /api/horizons/v1/websites/{websiteId}/publish | Publish website|
+|[**startWebsiteDownloadV1**](#startwebsitedownloadv1) | **POST** /api/horizons/v1/websites/{websiteId}/downloads | Start website download|
 
 # **cloneWebsiteV1**
 > HorizonsV1WebsitesCreatedWebsiteResource cloneWebsiteV1()
@@ -234,6 +237,62 @@ const { status, data } = await apiInstance.getWebsiteBuildTaskV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getWebsiteDownloadV1**
+> HorizonsV1WebsitesCurrentWebsiteDownloadResource getWebsiteDownloadV1()
+
+Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none. Check its `version` and `backup_id` before giving its link to the user.\\n Poll it every 30 seconds or so while `status` is `preparing`. When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website\'s code, secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with anyone but the user. A coding agent may also download the archive itself to run the project locally. When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a few minutes may work.\\n `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+
+### Example
+
+```typescript
+import {
+    HorizonsWebsitesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HorizonsWebsitesApi(configuration);
+
+let websiteId: string; //The website ID (default to undefined)
+
+const { status, data } = await apiInstance.getWebsiteDownloadV1(
+    websiteId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **websiteId** | [**string**] | The website ID | defaults to undefined|
+
+
+### Return type
+
+**HorizonsV1WebsitesCurrentWebsiteDownloadResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**403** | Error response |  -  |
+|**404** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **getWebsiteListV1**
 > Array<HorizonsV1WebsitesWebsiteResource> getWebsiteListV1()
 
@@ -333,6 +392,64 @@ const { status, data } = await apiInstance.getWebsiteV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **listWebsiteBackupsV1**
+> Array<HorizonsV1WebsitesWebsiteBackupResource> listWebsiteBackupsV1()
+
+List the daily backups of a published Hostinger AI Builder website, newest first.\\n Use this tool when the user asks to download an earlier version of their website\'s project, such as yesterday\'s. Pass the chosen backup\'s `id` as `backup_id`, with `version` `live`, to the `Start website download` tool.\\n Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`: `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to download; `backup_busy` means retry in a few minutes.
+
+### Example
+
+```typescript
+import {
+    HorizonsWebsitesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HorizonsWebsitesApi(configuration);
+
+let websiteId: string; //The website ID (default to undefined)
+
+const { status, data } = await apiInstance.listWebsiteBackupsV1(
+    websiteId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **websiteId** | [**string**] | The website ID | defaults to undefined|
+
+
+### Return type
+
+**Array<HorizonsV1WebsitesWebsiteBackupResource>**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**403** | Error response |  -  |
+|**404** | Error response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+|**429** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **publishWebsiteV1**
 > HorizonsV1WebsitesPublishedWebsiteResource publishWebsiteV1()
 
@@ -387,6 +504,68 @@ const { status, data } = await apiInstance.publishWebsiteV1(
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **startWebsiteDownloadV1**
+> HorizonsV1WebsitesWebsiteDownloadResource startWebsiteDownloadV1(horizonsV1WebsitesStartWebsiteDownloadRequest)
+
+Start preparing a download of a Hostinger AI Builder website\'s project: its source code, its `.env` secrets and its database data, in one `.tar.gz` archive.\\n Use this tool when the user asks to download or export their website\'s code or project, or to run it locally.\\n Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder. Downloading `test` stops the preview for a few minutes while it is backed up: tell the user. To download one of the website\'s daily backups instead, set `version` to `live` and `backup_id` to an `id` from the `List website backups` tool.\\n Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup whose `expires_at` has not passed can be given to the user instead.\\n This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds or so until `status` is `ready` or `failed`.\\n Only the website owner can download it. When the download cannot start, the error message carries a code, as in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable` means the website was never published or uses Supabase, so it has no Live download; `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again; `project_download_rate_limited` means a Live download of the website became ready in the last hour: `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily backups can still be downloaded.
+
+### Example
+
+```typescript
+import {
+    HorizonsWebsitesApi,
+    Configuration,
+    HorizonsV1WebsitesStartWebsiteDownloadRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HorizonsWebsitesApi(configuration);
+
+let websiteId: string; //The website ID (default to undefined)
+let horizonsV1WebsitesStartWebsiteDownloadRequest: HorizonsV1WebsitesStartWebsiteDownloadRequest; //
+
+const { status, data } = await apiInstance.startWebsiteDownloadV1(
+    websiteId,
+    horizonsV1WebsitesStartWebsiteDownloadRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **horizonsV1WebsitesStartWebsiteDownloadRequest** | **HorizonsV1WebsitesStartWebsiteDownloadRequest**|  | |
+| **websiteId** | [**string**] | The website ID | defaults to undefined|
+
+
+### Return type
+
+**HorizonsV1WebsitesWebsiteDownloadResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Accepted response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**403** | Error response |  -  |
+|**404** | Error response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+|**429** | Error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
