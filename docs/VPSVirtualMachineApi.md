@@ -4,7 +4,6 @@ All URIs are relative to *https://developers.hostinger.com*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**getMetricsV1**](#getmetricsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics|
 |[**getMetricsV2**](#getmetricsv2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics|
 |[**getVirtualMachineDetailsV1**](#getvirtualmachinedetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details|
 |[**getVirtualMachinesV1**](#getvirtualmachinesv1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines|
@@ -19,66 +18,6 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**setupPurchasedVirtualMachineV1**](#setuppurchasedvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/setup | Setup purchased virtual machine|
 |[**startVirtualMachineV1**](#startvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine|
 |[**stopVirtualMachineV1**](#stopvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine|
-
-# **getMetricsV1**
-> VPSV1MetricsMetricsCollection getMetricsV1()
-
-Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.  Retrieve historical metrics for a specified virtual machine.  It includes the following metrics:  - CPU usage - Memory usage - Disk usage - Network usage - Uptime  Use this endpoint to monitor VPS performance and resource utilization over time.
-
-### Example
-
-```typescript
-import {
-    VPSVirtualMachineApi,
-    Configuration
-} from '@hostinger/sdk';
-
-const configuration = new Configuration();
-const apiInstance = new VPSVirtualMachineApi(configuration);
-
-let virtualMachineId: number; //Virtual Machine ID (default to undefined)
-let dateFrom: string; // (default to undefined)
-let dateTo: string; // (default to undefined)
-
-const { status, data } = await apiInstance.getMetricsV1(
-    virtualMachineId,
-    dateFrom,
-    dateTo
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **virtualMachineId** | [**number**] | Virtual Machine ID | defaults to undefined|
-| **dateFrom** | [**string**] |  | defaults to undefined|
-| **dateTo** | [**string**] |  | defaults to undefined|
-
-
-### Return type
-
-**VPSV1MetricsMetricsCollection**
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success response |  -  |
-|**422** | Validation error response |  -  |
-|**401** | Unauthenticated response |  -  |
-|**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getMetricsV2**
 > VPSV2MetricsUsageMetricsResource getMetricsV2()
