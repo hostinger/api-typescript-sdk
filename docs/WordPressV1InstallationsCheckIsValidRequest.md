@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**software_ids** | **Array&lt;string&gt;** | WordPress installation (software) identifiers to validate. | [default to undefined]
-**force** | **boolean** | Force fresh validation without cache. Preferable for troubleshooting purposes. | [optional] [default to false]
+**software_ids** | **Array&lt;string&gt;** | WordPress installation (software) identifiers to check. | [default to undefined]
+**force** | **boolean** | Run a fresh check of WordPress core instead of using the cached result. Set to true when troubleshooting, because the cached result can be outdated. | [optional] [default to false]
 
 ## Example
 
