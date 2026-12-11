@@ -39,7 +39,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsActivatePluginRequest: WordPressV1PluginsActivatePluginRequest; //
 
@@ -55,7 +55,7 @@ const { status, data } = await apiInstance.activateWordPressPluginV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsActivatePluginRequest** | **WordPressV1PluginsActivatePluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -100,7 +100,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsActivatePluginRequest: WordPressV1PluginsActivatePluginRequest; //
 
@@ -116,7 +116,7 @@ const { status, data } = await apiInstance.activateWordPressPluginV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsActivatePluginRequest** | **WordPressV1PluginsActivatePluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -215,7 +215,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsDeactivatePluginRequest: WordPressV1PluginsDeactivatePluginRequest; //
 
@@ -231,7 +231,7 @@ const { status, data } = await apiInstance.deactivateWordPressPluginV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsDeactivatePluginRequest** | **WordPressV1PluginsDeactivatePluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -276,7 +276,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let wordPressV1PluginsDeployPluginRequest: WordPressV1PluginsDeployPluginRequest; //
 
@@ -292,7 +292,7 @@ const { status, data } = await apiInstance.deployWordPressPluginV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsDeployPluginRequest** | **WordPressV1PluginsDeployPluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -337,7 +337,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let wordPressV1PluginsDeployPluginRequest: WordPressV1PluginsDeployPluginRequest; //
 
@@ -353,7 +353,7 @@ const { status, data } = await apiInstance.deployWordPressPluginV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsDeployPluginRequest** | **WordPressV1PluginsDeployPluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -399,7 +399,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsInstallPluginsRequest: WordPressV1PluginsInstallPluginsRequest; //
 
@@ -415,7 +415,7 @@ const { status, data } = await apiInstance.installWordPressPluginsV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsInstallPluginsRequest** | **WordPressV1PluginsInstallPluginsRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -460,7 +460,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsInstallPluginsRequest: WordPressV1PluginsInstallPluginsRequest; //
 
@@ -476,7 +476,7 @@ const { status, data } = await apiInstance.installWordPressPluginsV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsInstallPluginsRequest** | **WordPressV1PluginsInstallPluginsRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -508,7 +508,7 @@ const { status, data } = await apiInstance.installWordPressPluginsV2(
 # **listAvailableWordPressPluginsV1**
 > Array<WordPressV1PluginsAvailablePluginResource> listAvailableWordPressPluginsV1()
 
-List plugins recommended for installation on a WordPress installation that are not yet installed.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+List plugins recommended for installation on a WordPress installation that are not yet installed.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).  To list the plugins already installed, use GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
 
 ### Example
 
@@ -521,7 +521,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.listAvailableWordPressPluginsV1(
@@ -534,7 +534,7 @@ const { status, data } = await apiInstance.listAvailableWordPressPluginsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -577,7 +577,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let category: 'cache'; //Filter installed plugins by category. (optional) (default to undefined)
 
@@ -592,7 +592,7 @@ const { status, data } = await apiInstance.listInstalledWordPressPluginsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 | **category** | [**&#39;cache&#39;**]**Array<&#39;cache&#39;>** | Filter installed plugins by category. | (optional) defaults to undefined|
 
@@ -623,7 +623,7 @@ const { status, data } = await apiInstance.listInstalledWordPressPluginsV1(
 # **listSuggestedWordPressPluginsV1**
 > Array<WordPressV1PluginsSuggestedPluginGroupResource> listSuggestedWordPressPluginsV1()
 
-List curated plugin suggestions grouped by website type.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+List curated plugin suggestions grouped by website type.  Use the returned `slug` values with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 
 ### Example
 
@@ -676,7 +676,7 @@ const { status, data } = await apiInstance.listSuggestedWordPressPluginsV1(
 # **searchWordPressPluginsV1**
 > Array<WordPressV1PluginsPluginResource> searchWordPressPluginsV1()
 
-Search the WordPress.org plugin directory for plugins available to install.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+Search the WordPress.org plugin directory for plugins available to install.  Use the returned `slug` values with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 
 ### Example
 
@@ -743,7 +743,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsUninstallPluginsRequest: WordPressV1PluginsUninstallPluginsRequest; //
 
@@ -759,7 +759,7 @@ const { status, data } = await apiInstance.uninstallWordPressPluginsV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsUninstallPluginsRequest** | **WordPressV1PluginsUninstallPluginsRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -804,7 +804,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsUninstallPluginsRequest: WordPressV1PluginsUninstallPluginsRequest; //
 
@@ -820,7 +820,7 @@ const { status, data } = await apiInstance.uninstallWordPressPluginsV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsUninstallPluginsRequest** | **WordPressV1PluginsUninstallPluginsRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -866,7 +866,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsUpdateHostingerPluginRequest: WordPressV1PluginsUpdateHostingerPluginRequest; //
 
@@ -882,7 +882,7 @@ const { status, data } = await apiInstance.updateHostingerWordPressPluginV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsUpdateHostingerPluginRequest** | **WordPressV1PluginsUpdateHostingerPluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -927,7 +927,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsUpdateHostingerPluginRequest: WordPressV1PluginsUpdateHostingerPluginRequest; //
 
@@ -943,7 +943,7 @@ const { status, data } = await apiInstance.updateHostingerWordPressPluginV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsUpdateHostingerPluginRequest** | **WordPressV1PluginsUpdateHostingerPluginRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -989,7 +989,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1PluginsUpdatePluginsRequest: WordPressV1PluginsUpdatePluginsRequest; //
 
@@ -1005,7 +1005,7 @@ const { status, data } = await apiInstance.updateWordPressPluginsV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1PluginsUpdatePluginsRequest** | **WordPressV1PluginsUpdatePluginsRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 

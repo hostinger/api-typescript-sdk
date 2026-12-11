@@ -25,7 +25,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCacheApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let directory: string; //Directory of the website installation to clear, relative to the website root. Defaults to the website root. (optional) (default to undefined)
 
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance.clearWebsiteCacheV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 | **directory** | [**string**] | Directory of the website installation to clear, relative to the website root. Defaults to the website root. | (optional) defaults to undefined|
 
@@ -84,7 +84,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCacheApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 
 const { status, data } = await apiInstance.getCacheStatusV1(
@@ -97,7 +97,7 @@ const { status, data } = await apiInstance.getCacheStatusV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -141,7 +141,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCacheApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let hostingV1CacheToggleCachelessModeRequest: HostingV1CacheToggleCachelessModeRequest; //
 
@@ -157,7 +157,7 @@ const { status, data } = await apiInstance.toggleCachelessModeV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1CacheToggleCachelessModeRequest** | **HostingV1CacheToggleCachelessModeRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -202,7 +202,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCacheApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let hostingV1CacheToggleCacheRequest: HostingV1CacheToggleCacheRequest; //
 
@@ -218,7 +218,7 @@ const { status, data } = await apiInstance.toggleWebsiteCacheV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1CacheToggleCacheRequest** | **HostingV1CacheToggleCacheRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 

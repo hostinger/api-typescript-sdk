@@ -80,7 +80,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingFilesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let path: string; //File path, relative to the document root. (default to undefined)
 let fromLine: number; //Line offset to start reading from. (optional) (default to 0)
@@ -99,7 +99,7 @@ const { status, data } = await apiInstance.getWebsiteFileContentV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 | **path** | [**string**] | File path, relative to the document root. | defaults to undefined|
 | **fromLine** | [**number**] | Line offset to start reading from. | (optional) defaults to 0|
@@ -146,7 +146,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingFilesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let directory: string; //Directory path to check (optional) (default to '')
 let maxDepth: number; //How many directory levels deep to recurse. (optional) (default to 5)
@@ -169,7 +169,7 @@ const { status, data } = await apiInstance.listWebsiteFilesAndDirectoriesV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 | **directory** | [**string**] | Directory path to check | (optional) defaults to ''|
 | **maxDepth** | [**number**] | How many directory levels deep to recurse. | (optional) defaults to 5|

@@ -35,7 +35,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let wordPressV1InstallationsCheckIsValidRequest: WordPressV1InstallationsCheckIsValidRequest; //
 
 const { status, data } = await apiInstance.checkIfWordPressInstallationsAreValidV1(
@@ -49,7 +49,7 @@ const { status, data } = await apiInstance.checkIfWordPressInstallationsAreValid
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsCheckIsValidRequest** | **WordPressV1InstallationsCheckIsValidRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -93,7 +93,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1InstallationsDeleteInstallationRequest: WordPressV1InstallationsDeleteInstallationRequest; //
 
@@ -109,7 +109,7 @@ const { status, data } = await apiInstance.deleteWordPressInstallationV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsDeleteInstallationRequest** | **WordPressV1InstallationsDeleteInstallationRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -154,7 +154,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1InstallationsDeleteInstallationRequest: WordPressV1InstallationsDeleteInstallationRequest; //
 
@@ -170,7 +170,7 @@ const { status, data } = await apiInstance.deleteWordPressInstallationV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsDeleteInstallationRequest** | **WordPressV1InstallationsDeleteInstallationRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -215,7 +215,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 
 const { status, data } = await apiInstance.detectWordPressInstallationsV1(
     username
@@ -226,7 +226,7 @@ const { status, data } = await apiInstance.detectWordPressInstallationsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -268,7 +268,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.getInstallationJWTTokenV1(
@@ -281,7 +281,7 @@ const { status, data } = await apiInstance.getInstallationJWTTokenV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -325,7 +325,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let wordPressV1InstallationsImportWordPressRequest: WordPressV1InstallationsImportWordPressRequest; //
 
@@ -341,7 +341,7 @@ const { status, data } = await apiInstance.importWordPressWebsiteV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsImportWordPressRequest** | **WordPressV1InstallationsImportWordPressRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -386,7 +386,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let wordPressV1InstallationsInstallWordPressRequest: WordPressV1InstallationsInstallWordPressRequest; //
 
 const { status, data } = await apiInstance.installWordPressV1(
@@ -400,7 +400,7 @@ const { status, data } = await apiInstance.installWordPressV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsInstallWordPressRequest** | **WordPressV1InstallationsInstallWordPressRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -443,7 +443,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.listAvailableWordPressCoreUpdatesV1(
@@ -456,7 +456,7 @@ const { status, data } = await apiInstance.listAvailableWordPressCoreUpdatesV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -499,7 +499,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; //Filter by specific username (optional) (default to undefined)
+let username: string; //Filter by hosting account username (optional) (default to undefined)
 let domain: string; //Filter by domain name (case-insensitive substring match) (optional) (default to undefined)
 let ownership: 'owned' | 'managed' | 'all'; //Filter by ownership type. Defaults to \"owned\". Use \"all\" to include both owned and managed installations. (optional) (default to undefined)
 
@@ -514,7 +514,7 @@ const { status, data } = await apiInstance.listWordPressInstallationsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] | Filter by specific username | (optional) defaults to undefined|
+| **username** | [**string**] | Filter by hosting account username | (optional) defaults to undefined|
 | **domain** | [**string**] | Filter by domain name (case-insensitive substring match) | (optional) defaults to undefined|
 | **ownership** | [**&#39;owned&#39; | &#39;managed&#39; | &#39;all&#39;**]**Array<&#39;owned&#39; &#124; &#39;managed&#39; &#124; &#39;all&#39;>** | Filter by ownership type. Defaults to \&quot;owned\&quot;. Use \&quot;all\&quot; to include both owned and managed installations. | (optional) defaults to undefined|
 
@@ -558,7 +558,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.resetWordPressSiteURLV1(
@@ -571,7 +571,7 @@ const { status, data } = await apiInstance.resetWordPressSiteURLV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -615,7 +615,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.showWordPressCoreVersionV1(
@@ -628,7 +628,7 @@ const { status, data } = await apiInstance.showWordPressCoreVersionV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -671,7 +671,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.showWordPressSiteURLV1(
@@ -684,7 +684,7 @@ const { status, data } = await apiInstance.showWordPressSiteURLV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -728,7 +728,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressInstallationsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1InstallationsUpdateInstallationRequest: WordPressV1InstallationsUpdateInstallationRequest; //
 
@@ -744,7 +744,7 @@ const { status, data } = await apiInstance.updateWordPressCoreV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1InstallationsUpdateInstallationRequest** | **WordPressV1InstallationsUpdateInstallationRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 

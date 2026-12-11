@@ -143,7 +143,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingWebsitesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let hostingV1WebsitesDeployArchiveRequest: HostingV1WebsitesDeployArchiveRequest; //
 
@@ -159,7 +159,7 @@ const { status, data } = await apiInstance.deployStaticSiteArchiveV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1WebsitesDeployArchiveRequest** | **HostingV1WebsitesDeployArchiveRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -204,7 +204,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingWebsitesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let hostingV1WebsitesDeployArchiveRequest: HostingV1WebsitesDeployArchiveRequest; //
 
@@ -220,7 +220,7 @@ const { status, data } = await apiInstance.deployStaticSiteArchiveV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1WebsitesDeployArchiveRequest** | **HostingV1WebsitesDeployArchiveRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -266,7 +266,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingWebsitesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let hostingV1ContentGenerateImagesRequest: HostingV1ContentGenerateImagesRequest; //
 
@@ -282,7 +282,7 @@ const { status, data } = await apiInstance.generateWebsiteImagesV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1ContentGenerateImagesRequest** | **HostingV1ContentGenerateImagesRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -329,7 +329,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingWebsitesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let limit: number; //How many of the most recent lines to return. (optional) (default to 100)
 
@@ -344,7 +344,7 @@ const { status, data } = await apiInstance.getWebsiteErrorLogsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 | **limit** | [**number**] | How many of the most recent lines to return. | (optional) defaults to 100|
 
@@ -389,7 +389,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingWebsitesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let generationId: string; //Generation ID returned when the generation was started (default to undefined)
 
@@ -404,7 +404,7 @@ const { status, data } = await apiInstance.getWebsiteImageGenerationResultV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 | **generationId** | [**string**] | Generation ID returned when the generation was started | defaults to undefined|
 
@@ -496,7 +496,7 @@ const { status, data } = await apiInstance.listWebsiteSetupsV1(
 # **listWebsitesV1**
 > HostingListWebsitesV1200Response listWebsitesV1()
 
-Retrieve a paginated list of websites (CloudLinux, Builder, and Horizons) accessible to the authenticated client.  This endpoint returns websites from your hosting accounts as well as websites from other client hosting accounts that have shared access with you.  Each website includes a `website_type` field describing the type of website detected on the underlying platform (`wordpress`, `builder`, `horizons`, `nodejs`, or `other`). Some fields, such as `vhost_type`, `username`, and `root_directory`, only apply to CloudLinux websites and are null for other platforms.  Use `website_types` to list only websites of a given detected type, e.g. only WordPress websites (`website_types=wordpress`) or only Node.js websites (`website_types=nodejs`). Combine with the other available query parameters to filter by username, order ID, enabled status, or domain name for more targeted results.  A website appears in this list before its server-side setup has finished, and `is_enabled` reflects suspension, not readiness. To know when a newly created website is ready for file, deploy or database operations, poll the list website setups endpoint instead.
+Retrieve a paginated list of websites (CloudLinux, Builder, and Horizons) accessible to the authenticated client.  This endpoint returns websites from your hosting accounts as well as websites from other client hosting accounts that have shared access with you.  Each website includes a `website_type` field describing the type of website detected on the underlying platform (`wordpress`, `builder`, `horizons`, `nodejs`, or `other`). Some fields, such as `vhost_type` and `root_directory`, only apply to CloudLinux websites and are null for other platforms. `username` is null only for a website that is not on a hosting account.  Use `website_types` to list only websites of a given detected type, e.g. only WordPress websites (`website_types=wordpress`) or only Node.js websites (`website_types=nodejs`). Combine with the other available query parameters to filter by username, order ID, enabled status, or domain name for more targeted results.  A website appears in this list before its server-side setup has finished, and `is_enabled` reflects suspension, not readiness. To know when a newly created website is ready for file, deploy or database operations, poll the list website setups endpoint instead.
 
 ### Example
 
@@ -511,7 +511,7 @@ const apiInstance = new HostingWebsitesApi(configuration);
 
 let page: number; //Page number (optional) (default to undefined)
 let perPage: number; //Number of items per page (optional) (default to 25)
-let username: string; //Filter by specific username (optional) (default to undefined)
+let username: string; //Filter by hosting account username (optional) (default to undefined)
 let orderId: number; //Order ID (optional) (default to undefined)
 let isEnabled: boolean; //Filter by enabled status (optional) (default to undefined)
 let domain: string; //Filter by domain name (case-insensitive substring match) (optional) (default to undefined)
@@ -534,7 +534,7 @@ const { status, data } = await apiInstance.listWebsitesV1(
 |------------- | ------------- | ------------- | -------------|
 | **page** | [**number**] | Page number | (optional) defaults to undefined|
 | **perPage** | [**number**] | Number of items per page | (optional) defaults to 25|
-| **username** | [**string**] | Filter by specific username | (optional) defaults to undefined|
+| **username** | [**string**] | Filter by hosting account username | (optional) defaults to undefined|
 | **orderId** | [**number**] | Order ID | (optional) defaults to undefined|
 | **isEnabled** | [**boolean**] | Filter by enabled status | (optional) defaults to undefined|
 | **domain** | [**string**] | Filter by domain name (case-insensitive substring match) | (optional) defaults to undefined|

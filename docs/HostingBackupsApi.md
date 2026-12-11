@@ -25,7 +25,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingBackupsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 
 const { status, data } = await apiInstance.createAccountBackupV1(
     username
@@ -36,7 +36,7 @@ const { status, data } = await apiInstance.createAccountBackupV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -82,7 +82,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingBackupsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 
 const { status, data } = await apiInstance.listAccountBackupRequestsV1(
     username
@@ -93,7 +93,7 @@ const { status, data } = await apiInstance.listAccountBackupRequestsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -135,7 +135,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingBackupsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let types: Array<'files' | 'databases' | 'websites' | 'wordpress'>; //Filter by restore type, e.g. files,databases. Accepts a comma-separated list. When omitted, restores of every type are listed. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listAccountBackupRestoresV1(
@@ -148,7 +148,7 @@ const { status, data } = await apiInstance.listAccountBackupRestoresV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **types** | **Array<&#39;files&#39; &#124; &#39;databases&#39; &#124; &#39;websites&#39; &#124; &#39;wordpress&#39;>** | Filter by restore type, e.g. files,databases. Accepts a comma-separated list. When omitted, restores of every type are listed. | (optional) defaults to undefined|
 
 
@@ -192,7 +192,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingBackupsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let types: Array<'files' | 'databases'>; //Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.listBackupSnapshotsV1(
@@ -205,7 +205,7 @@ const { status, data } = await apiInstance.listBackupSnapshotsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **types** | **Array<&#39;files&#39; &#124; &#39;databases&#39;>** | Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed. | (optional) defaults to undefined|
 
 

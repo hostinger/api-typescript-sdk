@@ -31,7 +31,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ThemesActivateThemeRequest: WordPressV1ThemesActivateThemeRequest; //
 
@@ -47,7 +47,7 @@ const { status, data } = await apiInstance.activateWordPressThemeV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesActivateThemeRequest** | **WordPressV1ThemesActivateThemeRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -92,7 +92,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let wordPressV1ThemesDeployThemeRequest: WordPressV1ThemesDeployThemeRequest; //
 
@@ -108,7 +108,7 @@ const { status, data } = await apiInstance.deployWordPressThemeV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesDeployThemeRequest** | **WordPressV1ThemesDeployThemeRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -153,7 +153,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let domain: string; //Domain name (default to undefined)
 let wordPressV1ThemesDeployThemeRequest: WordPressV1ThemesDeployThemeRequest; //
 
@@ -169,7 +169,7 @@ const { status, data } = await apiInstance.deployWordPressThemeV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesDeployThemeRequest** | **WordPressV1ThemesDeployThemeRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **domain** | [**string**] | Domain name | defaults to undefined|
 
 
@@ -215,7 +215,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ThemesInstallThemeRequest: WordPressV1ThemesInstallThemeRequest; //
 
@@ -231,7 +231,7 @@ const { status, data } = await apiInstance.installWordPressThemeV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesInstallThemeRequest** | **WordPressV1ThemesInstallThemeRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -275,7 +275,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 
 const { status, data } = await apiInstance.listInstalledWordPressThemesV1(
@@ -288,7 +288,7 @@ const { status, data } = await apiInstance.listInstalledWordPressThemesV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -318,7 +318,7 @@ const { status, data } = await apiInstance.listInstalledWordPressThemesV1(
 # **listWordPressThemesV1**
 > Array<WordPressV1ThemesThemeResource> listWordPressThemesV1()
 
-List WordPress themes available to install.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+List WordPress themes available to install.  Use the returned `slug` values with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.  To list the themes already installed on a WordPress installation, use GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 
 ### Example
 
@@ -388,7 +388,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ThemesUninstallThemesRequest: WordPressV1ThemesUninstallThemesRequest; //
 
@@ -404,7 +404,7 @@ const { status, data } = await apiInstance.uninstallWordPressThemesV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesUninstallThemesRequest** | **WordPressV1ThemesUninstallThemesRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -449,7 +449,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ThemesUninstallThemesRequest: WordPressV1ThemesUninstallThemesRequest; //
 
@@ -465,7 +465,7 @@ const { status, data } = await apiInstance.uninstallWordPressThemesV2(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesUninstallThemesRequest** | **WordPressV1ThemesUninstallThemesRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -511,7 +511,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressThemesApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ThemesUpdateThemesRequest: WordPressV1ThemesUpdateThemesRequest; //
 
@@ -527,7 +527,7 @@ const { status, data } = await apiInstance.updateWordPressThemesV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ThemesUpdateThemesRequest** | **WordPressV1ThemesUpdateThemesRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 

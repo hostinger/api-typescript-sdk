@@ -24,7 +24,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressAIToolsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1HostingerPluginsUpdateAiOptionStatusRequest: WordPressV1HostingerPluginsUpdateAiOptionStatusRequest; //
 
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance.setAIOptionStatusV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1HostingerPluginsUpdateAiOptionStatusRequest** | **WordPressV1HostingerPluginsUpdateAiOptionStatusRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -84,7 +84,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressAIToolsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let option: 'llmstxt' | 'web2agent'; //Filter the status by a single AI option. (optional) (default to undefined)
 
@@ -99,7 +99,7 @@ const { status, data } = await apiInstance.showAIOptionStatusV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 | **option** | [**&#39;llmstxt&#39; | &#39;web2agent&#39;**]**Array<&#39;llmstxt&#39; &#124; &#39;web2agent&#39;>** | Filter the status by a single AI option. | (optional) defaults to undefined|
 

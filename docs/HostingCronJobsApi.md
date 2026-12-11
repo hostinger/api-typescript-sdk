@@ -26,7 +26,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCronJobsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let hostingV1CronJobsCreateCronJobRequest: HostingV1CronJobsCreateCronJobRequest; //
 
 const { status, data } = await apiInstance.createAccountCronJobV1(
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance.createAccountCronJobV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **hostingV1CronJobsCreateCronJobRequest** | **HostingV1CronJobsCreateCronJobRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type
@@ -83,7 +83,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCronJobsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let uid: string; //Unique identifier of the cron job as returned by the list cron jobs endpoint. (default to undefined)
 
 const { status, data } = await apiInstance.deleteAccountCronJobV1(
@@ -96,7 +96,7 @@ const { status, data } = await apiInstance.deleteAccountCronJobV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **uid** | [**string**] | Unique identifier of the cron job as returned by the list cron jobs endpoint. | defaults to undefined|
 
 
@@ -139,7 +139,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCronJobsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let uid: string; //Unique identifier of the cron job as returned by the list cron jobs endpoint. (default to undefined)
 
 const { status, data } = await apiInstance.getCronJobOutputV1(
@@ -152,7 +152,7 @@ const { status, data } = await apiInstance.getCronJobOutputV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **uid** | [**string**] | Unique identifier of the cron job as returned by the list cron jobs endpoint. | defaults to undefined|
 
 
@@ -195,7 +195,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new HostingCronJobsApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 
 const { status, data } = await apiInstance.listAccountCronJobsV1(
     username
@@ -206,7 +206,7 @@ const { status, data } = await apiInstance.listAccountCronJobsV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 
 
 ### Return type

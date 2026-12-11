@@ -24,7 +24,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressAIContentApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let wordPressV1ContentGenerateImagesRequest: WordPressV1ContentGenerateImagesRequest; //
 
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance.generateImagesV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **wordPressV1ContentGenerateImagesRequest** | **WordPressV1ContentGenerateImagesRequest**|  | |
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 
 
@@ -86,7 +86,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressAIContentApi(configuration);
 
-let username: string; // (default to undefined)
+let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let software: string; //WordPress installation (software) identifier (default to undefined)
 let generationId: string; //Generation ID returned when the generation was started (default to undefined)
 let type: 'website-generation' | 'image-generation' | 'post-generation'; //Generation type to look up. When omitted, every generation type is checked. (optional) (default to undefined)
@@ -103,7 +103,7 @@ const { status, data } = await apiInstance.getGenerationResultV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **username** | [**string**] |  | defaults to undefined|
+| **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
 | **generationId** | [**string**] | Generation ID returned when the generation was started | defaults to undefined|
 | **type** | [**&#39;website-generation&#39; | &#39;image-generation&#39; | &#39;post-generation&#39;**]**Array<&#39;website-generation&#39; &#124; &#39;image-generation&#39; &#124; &#39;post-generation&#39;>** | Generation type to look up. When omitted, every generation type is checked. | (optional) defaults to undefined|
