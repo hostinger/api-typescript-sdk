@@ -7,6 +7,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**createAccountBackupV1**](#createaccountbackupv1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup|
 |[**listAccountBackupRequestsV1**](#listaccountbackuprequestsv1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests|
 |[**listAccountBackupRestoresV1**](#listaccountbackuprestoresv1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores|
+|[**listBackupSnapshotsV1**](#listbackupsnapshotsv1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots|
 
 # **createAccountBackupV1**
 > HostingV1BackupsBackupRequestResource createAccountBackupV1()
@@ -154,6 +155,63 @@ const { status, data } = await apiInstance.listAccountBackupRestoresV1(
 ### Return type
 
 **Array<HostingV1BackupsBackupRestoreResource>**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listBackupSnapshotsV1**
+> Array<HostingV1BackupsBackupSnapshotResource> listBackupSnapshotsV1()
+
+Returns the snapshots of the hosting account\'s backups from the last 49 days, newest first. A backup is taken of the whole account at a point in time; each snapshot of it holds the files of the account or one database. Use it to tell which backups exist, of which type and from when.  Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list holds no download links.
+
+### Example
+
+```typescript
+import {
+    HostingBackupsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HostingBackupsApi(configuration);
+
+let username: string; // (default to undefined)
+let types: Array<'files' | 'databases'>; //Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed. (optional) (default to undefined)
+
+const { status, data } = await apiInstance.listBackupSnapshotsV1(
+    username,
+    types
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **types** | **Array<&#39;files&#39; &#124; &#39;databases&#39;>** | Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed. | (optional) defaults to undefined|
+
+
+### Return type
+
+**Array<HostingV1BackupsBackupSnapshotResource>**
 
 ### Authorization
 

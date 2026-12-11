@@ -13,7 +13,9 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**installWordPressV1**](#installwordpressv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress|
 |[**listAvailableWordPressCoreUpdatesV1**](#listavailablewordpresscoreupdatesv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates|
 |[**listWordPressInstallationsV1**](#listwordpressinstallationsv1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations|
+|[**resetWordPressSiteURLV1**](#resetwordpresssiteurlv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL|
 |[**showWordPressCoreVersionV1**](#showwordpresscoreversionv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version|
+|[**showWordPressSiteURLV1**](#showwordpresssiteurlv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL|
 |[**updateWordPressCoreV1**](#updatewordpresscorev1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core|
 
 # **checkIfWordPressInstallationsAreValidV1**
@@ -540,6 +542,63 @@ const { status, data } = await apiInstance.listWordPressInstallationsV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **resetWordPressSiteURLV1**
+> CommonSuccessEmptyResource resetWordPressSiteURLV1()
+
+Resets the site URL of the WordPress installation: `site_url` and `home` are set to the domain and directory the installation is registered on. Use it when the site still links to another domain, for example after a domain change or a migration. It cannot be undone, so do not reset a site that is deliberately served from another domain. A disabled (suspended) account is refused.  When the old address is on another domain, it is also replaced across the database of the site. When the old address is on the domain of the installation and only its directory differs, the database content is left as it is. Nothing changes when neither of the two values is a valid URL.  The request is accepted and the reset runs afterwards; no result is returned. Confirm it after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url: `site_url` and `home` then hold the domain and directory of the installation. If they have not changed after a few minutes, the reset did not apply and can be run again. That operation confirms the two values only: the database content is replaced after them and the outcome of that replacement is not reported.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+```typescript
+import {
+    WordPressInstallationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new WordPressInstallationsApi(configuration);
+
+let username: string; // (default to undefined)
+let software: string; //WordPress installation (software) identifier (default to undefined)
+
+const { status, data } = await apiInstance.resetWordPressSiteURLV1(
+    username,
+    software
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
+
+
+### Return type
+
+**CommonSuccessEmptyResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success empty response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **showWordPressCoreVersionV1**
 > WordPressV1InstallationsVersionResource showWordPressCoreVersionV1()
 
@@ -576,6 +635,62 @@ const { status, data } = await apiInstance.showWordPressCoreVersionV1(
 ### Return type
 
 **WordPressV1InstallationsVersionResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showWordPressSiteURLV1**
+> WordPressV1InstallationsSiteUrlResource showWordPressSiteURLV1()
+
+Returns the addresses the WordPress installation is set to use: `site_url` and `home`. Compare both with the domain of the installation to find one that still points to another domain, for example after a domain change or a migration. Such an installation can be reset with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.  Provide the WordPress installation (software) identifier in the path. It can be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+```typescript
+import {
+    WordPressInstallationsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new WordPressInstallationsApi(configuration);
+
+let username: string; // (default to undefined)
+let software: string; //WordPress installation (software) identifier (default to undefined)
+
+const { status, data } = await apiInstance.showWordPressSiteURLV1(
+    username,
+    software
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **software** | [**string**] | WordPress installation (software) identifier | defaults to undefined|
+
+
+### Return type
+
+**WordPressV1InstallationsSiteUrlResource**
 
 ### Authorization
 

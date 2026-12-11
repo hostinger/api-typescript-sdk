@@ -9,6 +9,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**deployStaticSiteArchiveV1**](#deploystaticsitearchivev1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive|
 |[**deployStaticSiteArchiveV2**](#deploystaticsitearchivev2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive|
 |[**generateWebsiteImagesV1**](#generatewebsiteimagesv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images|
+|[**getWebsiteErrorLogsV1**](#getwebsiteerrorlogsv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs|
 |[**getWebsiteImageGenerationResultV1**](#getwebsiteimagegenerationresultv1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result|
 |[**listWebsiteSetupsV1**](#listwebsitesetupsv1) | **GET** /api/hosting/v1/onboardings | List website setups|
 |[**listWebsitesV1**](#listwebsitesv1) | **GET** /api/hosting/v1/websites | List websites|
@@ -308,6 +309,66 @@ const { status, data } = await apiInstance.generateWebsiteImagesV1(
 |**404** | Error response |  -  |
 |**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 |**429** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getWebsiteErrorLogsV1**
+> HostingV1WebsitesErrorLogsResource getWebsiteErrorLogsV1()
+
+Returns the most recent lines of the website\'s web server error log, such as PHP errors and failed requests, most recent last. Use it to find out why a website answers with an error, for example HTTP 500.  `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP option of the website is on; turn it on by sending `{\"options\": {\"log_errors\": \"On\"}}` to PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.  Lines are returned as logged and can hold visitor IP addresses and request paths.
+
+### Example
+
+```typescript
+import {
+    HostingWebsitesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new HostingWebsitesApi(configuration);
+
+let username: string; // (default to undefined)
+let domain: string; //Domain name (default to undefined)
+let limit: number; //How many of the most recent lines to return. (optional) (default to 100)
+
+const { status, data } = await apiInstance.getWebsiteErrorLogsV1(
+    username,
+    domain,
+    limit
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **username** | [**string**] |  | defaults to undefined|
+| **domain** | [**string**] | Domain name | defaults to undefined|
+| **limit** | [**number**] | How many of the most recent lines to return. | (optional) defaults to 100|
+
+
+### Return type
+
+**HostingV1WebsitesErrorLogsResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
