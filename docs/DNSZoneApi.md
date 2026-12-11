@@ -9,12 +9,13 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**getDNSRecordsV1**](#getdnsrecordsv1) | **GET** /api/dns/v1/zones/{domain} | Get DNS records|
 |[**resetDNSRecordsV1**](#resetdnsrecordsv1) | **POST** /api/dns/v1/zones/{domain}/reset | Reset DNS records|
 |[**updateDNSRecordsV1**](#updatednsrecordsv1) | **PUT** /api/dns/v1/zones/{domain} | Update DNS records|
+|[**updateOneDNSRecordV1**](#updateonednsrecordv1) | **PATCH** /api/dns/v1/zones/{domain}/records | Update one DNS record|
 |[**validateDNSRecordsV1**](#validatednsrecordsv1) | **POST** /api/dns/v1/zones/{domain}/validate | Validate DNS records|
 
 # **addDNSRecordV1**
 > CommonSuccessEmptyResource addDNSRecordV1(dNSV1ZoneRecordStoreRequest)
 
-Add one DNS record to the selected domain.  This endpoint only adds. Other values with the same name and type (for example SPF and verification `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name (`www.example.com`), in any letter case.  All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them; when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).  Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF and DMARC), because they would block the new mail setup.  To replace existing values, use the update DNS records endpoint.  Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+Add one DNS record to the selected domain.  This endpoint only adds. Other values with the same name and type (for example SPF and verification `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name (`www.example.com`), in any letter case.  All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them; when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).  Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF and DMARC), because they would block the new mail setup.  To change one existing value, use the update one DNS record endpoint. To remove one, use the delete DNS records endpoint with `content`.  Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 
 ### Example
 
@@ -72,7 +73,7 @@ const { status, data } = await apiInstance.addDNSRecordV1(
 # **deleteDNSRecordsV1**
 > CommonSuccessEmptyResource deleteDNSRecordsV1(dNSV1ZoneDestroyRequest)
 
-Delete DNS records for the selected domain.  To filter which records to delete, add the `name` of the record and `type` to the filter.  Multiple filters can be provided with single request.  If you have multiple records with the same name and type, and you want to delete only part of them, refer to the `Update zone records` endpoint.  Use this endpoint to remove specific DNS records from domains.
+Delete DNS records for the selected domain.  Each filter selects records by `name` and `type`. Add `content` to delete only the one record with that value and keep the others; it is matched like in the update one DNS record endpoint, and if no record matches a filter\'s `content`, nothing is deleted and the response is `404`. If a disabled value would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because deleting would enable it; change it in hPanel first. Without `content`, every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF and verification records. Multiple filters can be provided with single request.  To change one value instead of deleting it, use the update one DNS record endpoint.  Use this endpoint to remove specific DNS records from domains.
 
 ### Example
 
@@ -123,6 +124,8 @@ const { status, data } = await apiInstance.deleteDNSRecordsV1(
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -241,7 +244,7 @@ const { status, data } = await apiInstance.resetDNSRecordsV1(
 # **updateDNSRecordsV1**
 > CommonSuccessEmptyResource updateDNSRecordsV1(dNSV1ZoneUpdateRequest)
 
-Update DNS records for the selected domain.  Using `overwrite = true` will replace existing records with the provided ones.  Otherwise existing records will be updated and new records will be added.  Use this endpoint to modify domain DNS configuration.
+Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.  Update DNS records for the selected domain.  Using `overwrite = true` will replace existing records with the provided ones.  Otherwise existing records will be updated and new records will be added.  Use this endpoint to modify domain DNS configuration.
 
 ### Example
 
@@ -292,6 +295,66 @@ const { status, data } = await apiInstance.updateDNSRecordsV1(
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateOneDNSRecordV1**
+> CommonSuccessEmptyResource updateOneDNSRecordV1(dNSV1ZoneRecordUpdateRequest)
+
+Replace the value of exactly one DNS record of the selected domain.  The record is found by `name`, `type` and its current value in `content`, and its value is replaced with `new_content`. Every other value with the same name and type is kept. If no record matches, nothing changes and the response is `404`. `content` is matched the way the zone records list shows it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional, and names and targets are compared in any letter case (`TXT` text is compared exactly).  If any value with this name and type is disabled, the response is `409` and nothing changes, because writing the set back would enable it. Change such records with the update DNS records endpoint.  The record set is read and then written back, which is not atomic: a change made to the same name and type in between is overwritten. Do not change the same name and type in parallel.  To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint with `content`.  Use this endpoint to change one record, such as an `A` record\'s IP address or one `TXT` value.
+
+### Example
+
+```typescript
+import {
+    DNSZoneApi,
+    Configuration,
+    DNSV1ZoneRecordUpdateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new DNSZoneApi(configuration);
+
+let domain: string; //Domain name (default to undefined)
+let dNSV1ZoneRecordUpdateRequest: DNSV1ZoneRecordUpdateRequest; //
+
+const { status, data } = await apiInstance.updateOneDNSRecordV1(
+    domain,
+    dNSV1ZoneRecordUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **dNSV1ZoneRecordUpdateRequest** | **DNSV1ZoneRecordUpdateRequest**|  | |
+| **domain** | [**string**] | Domain name | defaults to undefined|
+
+
+### Return type
+
+**CommonSuccessEmptyResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
