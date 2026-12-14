@@ -4,13 +4,79 @@ All URIs are relative to *https://developers.hostinger.com*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**changeProductTypeV1**](#changeproducttypev1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type | Change product type|
 |[**createAProductImageUploadURLV1**](#createaproductimageuploadurlv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images/upload-url | Create a product image upload URL|
 |[**createDigitalProductV1**](#createdigitalproductv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/digital | Create digital product|
 |[**createPhysicalProductV1**](#createphysicalproductv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/physical | Create physical product|
+|[**createProductExportLinkV1**](#createproductexportlinkv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/export-url | Create product export link|
 |[**deleteAProductV1**](#deleteaproductv1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Delete a product|
 |[**listProductsV1**](#listproductsv1) | **GET** /api/ecommerce/v1/stores/{store_id}/products | List products|
+|[**previewProductTypeChangeV1**](#previewproducttypechangev1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type/preview | Preview product type change|
+|[**sortAllProductsV1**](#sortallproductsv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/orders/batch | Sort all products|
 |[**updateAProductV1**](#updateaproductv1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Update a product|
 |[**uploadAndAttachAProductImageV1**](#uploadandattachaproductimagev1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images | Upload and attach a product image|
+
+# **changeProductTypeV1**
+> EcommerceV1ProductProductTypeChangeResource changeProductTypeV1(ecommerceV1ProductChangeProductTypeRequest)
+
+Change existing products between physical, service and digital, keeping their ID, name, description, media, prices and links. Changes all listed products or none: if any is blocked (more than one variant to digital, a free price to physical or service) nothing changes and 400 product_type_change_blocked is returned; preview the change first to see the reasons per product. Products leave sales channels that do not sell the new type, and a product turning digital without a file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are not supported. 402 product_type_not_allowed: the store\'s plan does not allow the type. 409 product_type_change_conflict: a product changed type at the same time; retry. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+### Example
+
+```typescript
+import {
+    EcommerceProductsApi,
+    Configuration,
+    EcommerceV1ProductChangeProductTypeRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new EcommerceProductsApi(configuration);
+
+let storeId: string; //ID of the store owned by your account. (default to undefined)
+let ecommerceV1ProductChangeProductTypeRequest: EcommerceV1ProductChangeProductTypeRequest; //
+
+const { status, data } = await apiInstance.changeProductTypeV1(
+    storeId,
+    ecommerceV1ProductChangeProductTypeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **ecommerceV1ProductChangeProductTypeRequest** | **EcommerceV1ProductChangeProductTypeRequest**|  | |
+| **storeId** | [**string**] | ID of the store owned by your account. | defaults to undefined|
+
+
+### Return type
+
+**EcommerceV1ProductProductTypeChangeResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**400** | Error response |  -  |
+|**402** | Error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**403** | Error response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+|**422** | Validation error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createAProductImageUploadURLV1**
 > EcommerceV1ProductProductImageUploadUrlResource createAProductImageUploadURLV1()
@@ -184,6 +250,60 @@ const { status, data } = await apiInstance.createPhysicalProductV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **createProductExportLinkV1**
+> EcommerceV1ProductProductExportUrlResource createProductExportLinkV1()
+
+Create a download link for a CSV of every product in the store, in any status or type, with one row per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always covers the whole store and cannot be filtered; editing the file changes nothing in the store. The link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was created moments ago or an export is downloading; try again later instead of retrying in a loop. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+### Example
+
+```typescript
+import {
+    EcommerceProductsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new EcommerceProductsApi(configuration);
+
+let storeId: string; //ID of the store owned by your account. (default to undefined)
+
+const { status, data } = await apiInstance.createProductExportLinkV1(
+    storeId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **storeId** | [**string**] | ID of the store owned by your account. | defaults to undefined|
+
+
+### Return type
+
+**EcommerceV1ProductProductExportUrlResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**429** | Error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **deleteAProductV1**
 > EcommerceV1ProductProductDeletedResource deleteAProductV1()
 
@@ -304,6 +424,125 @@ const { status, data } = await apiInstance.listProductsV1(
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **previewProductTypeChangeV1**
+> EcommerceV1ProductProductTypeChangePreviewResource previewProductTypeChangeV1(ecommerceV1ProductChangeProductTypeRequest)
+
+Show, without changing anything, what changing products between physical, service and digital would do: which are blocked and why, which become Inactive, which sales channels they leave and which data stays stored but unused. Call it before changing the type. Booking, subscription, print on demand, gift card and donation products are not supported. 402 product_type_not_allowed: the store\'s plan does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+
+### Example
+
+```typescript
+import {
+    EcommerceProductsApi,
+    Configuration,
+    EcommerceV1ProductChangeProductTypeRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new EcommerceProductsApi(configuration);
+
+let storeId: string; //ID of the store owned by your account. (default to undefined)
+let ecommerceV1ProductChangeProductTypeRequest: EcommerceV1ProductChangeProductTypeRequest; //
+
+const { status, data } = await apiInstance.previewProductTypeChangeV1(
+    storeId,
+    ecommerceV1ProductChangeProductTypeRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **ecommerceV1ProductChangeProductTypeRequest** | **EcommerceV1ProductChangeProductTypeRequest**|  | |
+| **storeId** | [**string**] | ID of the store owned by your account. | defaults to undefined|
+
+
+### Return type
+
+**EcommerceV1ProductProductTypeChangePreviewResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**400** | Error response |  -  |
+|**402** | Error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**422** | Validation error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sortAllProductsV1**
+> EcommerceV1ProductProductsSortResource sortAllProductsV1(ecommerceV1ProductSortProductsRequest)
+
+Set how the store\'s All products list (the whole catalogue, not one category) is ordered: `sort` picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else the store\'s sort, else the hand-arranged order), save the result as the new hand-arranged order and switch the list to `custom`. Returns the sort now in effect.
+
+### Example
+
+```typescript
+import {
+    EcommerceProductsApi,
+    Configuration,
+    EcommerceV1ProductSortProductsRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new EcommerceProductsApi(configuration);
+
+let storeId: string; //ID of the store owned by your account. (default to undefined)
+let ecommerceV1ProductSortProductsRequest: EcommerceV1ProductSortProductsRequest; //
+
+const { status, data } = await apiInstance.sortAllProductsV1(
+    storeId,
+    ecommerceV1ProductSortProductsRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **ecommerceV1ProductSortProductsRequest** | **EcommerceV1ProductSortProductsRequest**|  | |
+| **storeId** | [**string**] | ID of the store owned by your account. | defaults to undefined|
+
+
+### Return type
+
+**EcommerceV1ProductProductsSortResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**400** | Error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**422** | Validation error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
