@@ -385,7 +385,7 @@ const apiInstance = new HostingDatabasesApi(configuration);
 let username: string; //Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. (default to undefined)
 let page: number; //Page number (optional) (default to undefined)
 let perPage: number; //Number of items per page (optional) (default to 25)
-let domain: string; //Filter by domain name (case-insensitive substring match) (optional) (default to undefined)
+let domain: string; //Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true. (optional) (default to undefined)
 let isAssigned: boolean; //When used with domain, return only databases assigned to that domain. (optional) (default to undefined)
 let search: string; //Search databases by name, user, or creation date. (optional) (default to undefined)
 
@@ -406,7 +406,7 @@ const { status, data } = await apiInstance.listAccountDatabasesV1(
 | **username** | [**string**] | Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | defaults to undefined|
 | **page** | [**number**] | Page number | (optional) defaults to undefined|
 | **perPage** | [**number**] | Number of items per page | (optional) defaults to 25|
-| **domain** | [**string**] | Filter by domain name (case-insensitive substring match) | (optional) defaults to undefined|
+| **domain** | [**string**] | Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true. | (optional) defaults to undefined|
 | **isAssigned** | [**boolean**] | When used with domain, return only databases assigned to that domain. | (optional) defaults to undefined|
 | **search** | [**string**] | Search databases by name, user, or creation date. | (optional) defaults to undefined|
 

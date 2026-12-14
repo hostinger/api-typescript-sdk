@@ -148,7 +148,7 @@ const { status, data } = await apiInstance.activateWordPressPluginV2(
 # **checkIfWooCommerceIsInstalledV1**
 > WordPressV1PluginsWoocommerceInstalledResource checkIfWooCommerceIsInstalledV1()
 
-Check whether WooCommerce is installed on any WordPress installation of a domain. Optionally filter by domain to scope the check.
+Check whether WooCommerce is installed on any of your WordPress installations, or only on the one at the given domain.
 
 ### Example
 
@@ -161,7 +161,7 @@ import {
 const configuration = new Configuration();
 const apiInstance = new WordPressPluginsApi(configuration);
 
-let domain: string; //Filter by domain name (case-insensitive substring match) (optional) (default to undefined)
+let domain: string; //Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations. (optional) (default to undefined)
 
 const { status, data } = await apiInstance.checkIfWooCommerceIsInstalledV1(
     domain
@@ -172,7 +172,7 @@ const { status, data } = await apiInstance.checkIfWooCommerceIsInstalledV1(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **domain** | [**string**] | Filter by domain name (case-insensitive substring match) | (optional) defaults to undefined|
+| **domain** | [**string**] | Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations. | (optional) defaults to undefined|
 
 
 ### Return type
