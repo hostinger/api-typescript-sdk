@@ -9,7 +9,7 @@ on:
 # they install and run nothing: they publish the tarballs the read-only pack job built.
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: write
     outputs:
@@ -41,7 +41,7 @@ jobs:
         run: gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes
 
   pack:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [release]
     if: needs.release.outputs.released == 'true'
     permissions:
@@ -80,7 +80,7 @@ jobs:
           path: ${{ runner.temp }}/pkg/
 
   publish-npmjs:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [pack]
     permissions:
       id-token: write
@@ -107,7 +107,7 @@ jobs:
           npm publish pkg/legacy/*.tgz --provenance --access public --ignore-scripts
 
   publish-github:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [pack]
     permissions:
       id-token: write
@@ -132,7 +132,7 @@ jobs:
   notify-failure:
     needs: [release, pack, publish-npmjs, publish-github]
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     steps:
       - name: Notify Slack on release failure
         uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
