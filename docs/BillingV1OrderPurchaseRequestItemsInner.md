@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **item_id** | **string** | Catalog price item ID | [default to undefined]
 **quantity** | **number** | Quantity to purchase | [optional] [default to 1]
+**metadata** | [**BillingV1OrderPurchaseRequestItemsInnerMetadata**](BillingV1OrderPurchaseRequestItemsInnerMetadata.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { BillingV1OrderPurchaseRequestItemsInner } from '@hostinger/sdk';
 const instance: BillingV1OrderPurchaseRequestItemsInner = {
     item_id,
     quantity,
+    metadata,
 };
 ```
 
