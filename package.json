@@ -1,6 +1,6 @@
 {
   "name": "@hostinger/sdk",
-  "version": "8.7.5",
+  "version": "8.7.6",
   "description": "Hostinger API TypeScript SDK",
   "author": "Hostinger",
   "repository": {
