@@ -11,15 +11,18 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**getProfileDomainDNSStatusV1**](#getprofiledomaindnsstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status|
 |[**getProfileSettingsV1**](#getprofilesettingsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/settings | Get profile settings|
 |[**getRemainingPlanLimitsV1**](#getremainingplanlimitsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits|
+|[**getSendingDomainSPFStatusV1**](#getsendingdomainspfstatusv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/spf | Get sending domain SPF status|
+|[**getSendingDomainVerificationsV1**](#getsendingdomainverificationsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/verifications | Get sending domain verifications|
 |[**listPlanFeatureAccessV1**](#listplanfeatureaccessv1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access|
 |[**listProfilesV1**](#listprofilesv1) | **GET** /api/reach/v1/profiles | List Profiles|
 |[**renameProfileV1**](#renameprofilev1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile|
 |[**updateProfileSettingsV1**](#updateprofilesettingsv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings|
+|[**updateSendingDomainV1**](#updatesendingdomainv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/domains | Update sending domain|
 
 # **connectSendingDomainV1**
 > CommonSuccessEmptyResource connectSendingDomainV1(reachV1ProfilesDomainsConnectRequest)
 
-Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; complete the verification in Reach, then retry. Returns `409` (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer\'s profiles has the domain - to move it, delete it from that profile first. Returns `422` when this profile already has a domain, another customer has it, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
+Connect a sending domain to the profile so emails can be sent from addresses on it.  Connecting does not make the domain ready to send: check the DNS status endpoint next for records that are still missing. A domain the account owns or has already verified connects immediately. Any other domain starts a TXT ownership verification and returns `409`; the domain verifications endpoint lists the TXT record to add, and once the domain is listed there as verified, retry. Returns `409` (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer\'s profiles has the domain - to move it, delete it from that profile first. Returns `422` when this profile already has a domain, another customer has it, the domain is blocked, or its ownership cannot be verified. An already connected domain is never replaced; to send from one of its subdomains, update the sending domain instead.  On success the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new domain in the background, keeping the part before the `@`.
 
 ### Example
 
@@ -133,7 +136,7 @@ const { status, data } = await apiInstance.createProfileV1(
 # **deleteSendingDomainV1**
 > CommonSuccessEmptyResource deleteSendingDomainV1(reachV1ProfilesDomainsDisconnectRequest)
 
-Disconnect the sending domain from the profile.  The domain record is removed, so the profile has no sending domain afterwards and campaigns cannot be sent until a domain is connected again. Sender addresses already stored on campaigns, automations and settings are left untouched and keep pointing at the removed domain. A domain that is not connected to the profile also succeeds, so success is not proof that anything was deleted. DNS records at the DNS provider are not removed. To switch domains, delete this one and connect the new one. Confirm the domain with the customer before calling.
+Disconnect the sending domain from the profile.  The domain record is removed, so the profile has no sending domain afterwards and campaigns cannot be sent until a domain is connected again. Sender addresses already stored on campaigns, automations and settings are left untouched and keep pointing at the removed domain. A domain that is not connected to the profile also succeeds, so success is not proof that anything was deleted. DNS records at the DNS provider are not removed. To switch domains, delete this one and connect the new one; to send from a subdomain of the same domain, update the sending domain instead. Confirm the domain with the customer before calling.
 
 ### Example
 
@@ -191,7 +194,7 @@ const { status, data } = await apiInstance.deleteSendingDomainV1(
 # **getConnectedSendingDomainV1**
 > ReachV1ProfilesDomainsSendingDomainResource getConnectedSendingDomainV1()
 
-Get the sending domain connected to the profile, its verification status and any suspended sender addresses.  Campaigns only go out once a domain is connected and active, so this is the cheapest way to check that precondition before building one. A profile with no domain connected returns the same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records behind the status, use the DNS status endpoint.
+Get the sending domain connected to the profile, its verification status and any suspended sender addresses.  Campaigns only go out once a domain is connected and active, so this is the cheapest way to check that precondition before building one. A profile with no domain connected returns the same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records behind the status, use the DNS status endpoint. A domain still waiting for ownership verification is not connected yet; the domain verifications endpoint lists its TXT record.
 
 ### Example
 
@@ -380,6 +383,113 @@ const { status, data } = await apiInstance.getRemainingPlanLimitsV1(
 ### Return type
 
 **ReachV1ProfilesPlanLimitsResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSendingDomainSPFStatusV1**
+> ReachV1ProfilesDomainsSpfStatusResource getSendingDomainSPFStatusV1()
+
+Look up the live SPF record of the profile\'s connected sending domain and explain what is wrong with it.  Every `include` and `redirect` is followed. `is_valid` is `false` whenever `errors` is not empty; each error and warning is a machine `code` (for example `spf.multiple_records`, `spf.lookup_limit_exceeded`, `spf.include_no_record`) with the `params` needed to explain it, such as the offending domain. `total_lookups` counts the DNS lookups the record needs against the SPF limit in `lookup_limit`, and `tree` is the expanded record, for pointing at the include that causes a problem.  Use it when the DNS status endpoint reports SPF as not valid, to explain why. The fix itself is the suggested SPF value from the DNS status, which replaces the current record. Returns `422` (`DOMAIN_NOT_FOUND`) when no domain is connected. Read-only: it changes no DNS record and does not check MX, DKIM or DMARC.
+
+### Example
+
+```typescript
+import {
+    ReachProfilesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachProfilesApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+
+const { status, data } = await apiInstance.getSendingDomainSPFStatusV1(
+    profileUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**ReachV1ProfilesDomainsSpfStatusResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**422** | Validation error response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getSendingDomainVerificationsV1**
+> ReachV1ProfilesDomainsVerificationsResource getSendingDomainVerificationsV1()
+
+List the domain ownership verifications of the customer\'s account, grouped into `pending` and `verified`.  Use it after connecting a sending domain returned `409` because its ownership is not verified yet. For a pending domain, the customer adds a TXT record at the root of the domain (name `@`) whose value is the `records` entry of the verification with `type` `TXT`; other verification types can be ignored. Once the domain is listed under `verified`, connect it again with the same domain. DNS changes can take a while to propagate, so a domain still pending right after the record was added may only need another check later. Verification works on the registrable domain, so `mail.example.com` is listed as `example.com`.  The list covers the whole account, not only this profile, and is empty when the token\'s access is limited to some of the account\'s services. It does not start a verification (connecting the domain does) and does not check the sending records; use the DNS status endpoint for those.
+
+### Example
+
+```typescript
+import {
+    ReachProfilesApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachProfilesApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+
+const { status, data } = await apiInstance.getSendingDomainVerificationsV1(
+    profileUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**ReachV1ProfilesDomainsVerificationsResource**
 
 ### Authorization
 
@@ -611,6 +721,64 @@ const { status, data } = await apiInstance.updateProfileSettingsV1(
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateSendingDomainV1**
+> ReachV1ProfilesDomainsSendingDomainResource updateSendingDomainV1(reachV1ProfilesDomainsUpdateRequest)
+
+Change which host campaigns are sent from, within the domain already connected to the profile.  `domain` must be the connected domain itself or one of its subdomains, for example from `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It cannot switch to a different domain: disconnect the domain, then connect the new one.  The change applies at once to everything that sends: the sender address of draft and scheduled campaigns, and of published automation and double opt-in emails, moves onto the new host in the background, keeping the part before the `@`, and new DNS records are set up for it. Until the customer adds the records the new host needs, scheduled campaigns and running automations can fail the sending checks. Confirm the new host with the customer before calling, then check the DNS status endpoint for the records to add. Calling it again with the previous host moves everything back.  Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+
+### Example
+
+```typescript
+import {
+    ReachProfilesApi,
+    Configuration,
+    ReachV1ProfilesDomainsUpdateRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachProfilesApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+let reachV1ProfilesDomainsUpdateRequest: ReachV1ProfilesDomainsUpdateRequest; //
+
+const { status, data } = await apiInstance.updateSendingDomainV1(
+    profileUuid,
+    reachV1ProfilesDomainsUpdateRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **reachV1ProfilesDomainsUpdateRequest** | **ReachV1ProfilesDomainsUpdateRequest**|  | |
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**ReachV1ProfilesDomainsSendingDomainResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**422** | Validation error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
