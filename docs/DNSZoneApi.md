@@ -15,7 +15,7 @@ All URIs are relative to *https://developers.hostinger.com*
 # **addDNSRecordV1**
 > CommonSuccessEmptyResource addDNSRecordV1(dNSV1ZoneRecordStoreRequest)
 
-Add one DNS record to the selected domain.  This endpoint only adds. Other values with the same name and type (for example SPF and verification `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name (`www.example.com`), in any letter case.  All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them; when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).  Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF and DMARC), because they would block the new mail setup.  To change one existing value, use the update one DNS record endpoint. To remove one, use the delete DNS records endpoint with `content`.  Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+Add one DNS record to the selected domain.  This endpoint only adds. Other values with the same name and type (for example SPF and verification `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name (`www.example.com`), in any letter case.  All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them; when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).  Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF and DMARC), because they would block the new mail setup.  The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted by another provider, the response is `404` and nothing changes.  To change one existing value, use the update one DNS record endpoint. To remove one, use the delete DNS records endpoint with `content`.  Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 
 ### Example
 
@@ -66,6 +66,7 @@ const { status, data } = await apiInstance.addDNSRecordV1(
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
+|**404** | Error response |  -  |
 |**500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
