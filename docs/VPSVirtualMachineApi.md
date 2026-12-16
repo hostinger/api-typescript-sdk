@@ -4,11 +4,13 @@ All URIs are relative to *https://developers.hostinger.com*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**getCPUUsageProcessSnapshotsV1**](#getcpuusageprocesssnapshotsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots|
 |[**getMetricsV2**](#getmetricsv2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics|
 |[**getVirtualMachineDetailsV1**](#getvirtualmachinedetailsv1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details|
 |[**getVirtualMachinesV1**](#getvirtualmachinesv1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines|
 |[**purchaseNewVirtualMachineV1**](#purchasenewvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine|
 |[**recreateVirtualMachineV1**](#recreatevirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine|
+|[**removeCPULimitV1**](#removecpulimitv1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit|
 |[**resetHostnameV1**](#resethostnamev1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname|
 |[**restartVirtualMachineV1**](#restartvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine|
 |[**setHostnameV1**](#sethostnamev1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname|
@@ -18,6 +20,60 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**setupPurchasedVirtualMachineV1**](#setuppurchasedvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/setup | Setup purchased virtual machine|
 |[**startVirtualMachineV1**](#startvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine|
 |[**stopVirtualMachineV1**](#stopvirtualmachinev1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine|
+
+# **getCPUUsageProcessSnapshotsV1**
+> Array<VPSV1CpuUsageProcessCpuUsageProcessResource> getCPUUsageProcessSnapshotsV1()
+
+Retrieve the processes recorded when a specified virtual machine reached high CPU usage.  Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are ordered by CPU usage, highest first.  This is not live `ps` output, and long command lines are truncated. An empty list means no snapshot was recorded in the last 30 days.  Use this endpoint to find which processes caused a CPU limit.  400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+
+### Example
+
+```typescript
+import {
+    VPSVirtualMachineApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new VPSVirtualMachineApi(configuration);
+
+let virtualMachineId: number; //Virtual Machine ID (default to undefined)
+
+const { status, data } = await apiInstance.getCPUUsageProcessSnapshotsV1(
+    virtualMachineId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**number**] | Virtual Machine ID | defaults to undefined|
+
+
+### Return type
+
+**Array<VPSV1CpuUsageProcessCpuUsageProcessResource>**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**400** | Error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getMetricsV2**
 > VPSV2MetricsUsageMetricsResource getMetricsV2()
@@ -284,6 +340,60 @@ const { status, data } = await apiInstance.recreateVirtualMachineV1(
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
 |**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **removeCPULimitV1**
+> CommonSuccessEmptyResource removeCPULimitV1()
+
+Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.  Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.  Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.  400 `[VPS:2057]`: no CPU limit is applied to the virtual machine. 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+
+### Example
+
+```typescript
+import {
+    VPSVirtualMachineApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new VPSVirtualMachineApi(configuration);
+
+let virtualMachineId: number; //Virtual Machine ID (default to undefined)
+
+const { status, data } = await apiInstance.removeCPULimitV1(
+    virtualMachineId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **virtualMachineId** | [**number**] | Virtual Machine ID | defaults to undefined|
+
+
+### Return type
+
+**CommonSuccessEmptyResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**400** | Error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 
