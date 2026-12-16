@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **repository** | **string** | Repository name without the .git suffix | [default to undefined]
 **branch** | **string** | Branch to deploy | [default to undefined]
 **directory** | **string** | Subdirectory under the website document root to deploy into. Empty, null or omitted means the document root. | [optional] [default to '']
+**source_directory** | **string** | Folder of the repository to deploy instead of the whole repository. Empty or null deploys the repository root. When omitted, the current value is kept (the repository root for new settings). Not used for Node.js websites. | [optional] [default to undefined]
 **is_enabled** | **boolean** | Whether pushes to the branch deploy automatically | [optional] [default to true]
 
 ## Example
@@ -23,6 +24,7 @@ const instance: HostingV1GitUpdateGitAutoDeploymentSettingsRequest = {
     repository,
     branch,
     directory,
+    source_directory,
     is_enabled,
 };
 ```

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **installation_uuid** | **string** | Git installation the repository was accessed through | [default to undefined]
 **commit** | [**HostingV1GitGitCommitResource**](HostingV1GitGitCommitResource.md) |  | [default to undefined]
 **directory** | **string** | Directory under the document root the repository was deployed into; empty for the document root itself | [default to undefined]
+**source_directory** | **string** | Folder of the repository that was deployed; empty for the repository root | [optional] [default to undefined]
 
 ## Example
 
@@ -24,6 +25,7 @@ const instance: HostingV1GitGitAutoDeploymentDetailsResource = {
     installation_uuid,
     commit,
     directory,
+    source_directory,
 };
 ```
 

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **repository** | **string** | Repository name | [default to undefined]
 **branch** | **string** | Branch that is deployed | [default to undefined]
 **directory** | **string** | Subdirectory under the website document root the repository deploys into. Empty means the document root. | [default to undefined]
+**source_directory** | **string** | Folder of the repository that is deployed. Empty means the repository root. | [optional] [default to undefined]
 
 ## Example
 
@@ -25,6 +26,7 @@ const instance: HostingV1GitGitAutoDeploymentSettingsResource = {
     repository,
     branch,
     directory,
+    source_directory,
 };
 ```
 
