@@ -9,7 +9,7 @@ All URIs are relative to *https://developers.hostinger.com*
 # **listDataCentersV1**
 > Array<ManagedAppsV1DataCenterDataCenterResource> listDataCentersV1()
 
-Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.  Use this endpoint to choose a location before setting up a virtual machine.
+Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to, ordered by name.  Use this endpoint to choose a location before setting up or moving a virtual machine.
 
 ### Example
 
