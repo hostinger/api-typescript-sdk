@@ -1,21 +1,24 @@
-# ReachV1ContactsGroupsContactGroupResource
+# ReachV1FormsFormFieldResource
 
+A custom contact field the published form design submits.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **uuid** | **string** |  | [optional] [default to undefined]
-**title** | **string** |  | [optional] [default to undefined]
+**label** | **string** |  | [optional] [default to undefined]
+**type** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { ReachV1ContactsGroupsContactGroupResource } from '@hostinger/sdk';
+import { ReachV1FormsFormFieldResource } from '@hostinger/sdk';
 
-const instance: ReachV1ContactsGroupsContactGroupResource = {
+const instance: ReachV1FormsFormFieldResource = {
     uuid,
-    title,
+    label,
+    type,
 };
 ```
 

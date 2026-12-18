@@ -5,16 +5,13 @@ All URIs are relative to *https://developers.hostinger.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**countProfileSegmentContactsV1**](#countprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts|
-|[**createANewContactSegmentV1**](#createanewcontactsegmentv1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment|
 |[**createAProfileSegmentV1**](#createaprofilesegmentv1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment|
 |[**deleteAProfileSegmentV1**](#deleteaprofilesegmentv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Delete a profile segment|
 |[**getProfileSegmentDetailsV1**](#getprofilesegmentdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Get profile segment details|
-|[**getSegmentDetailsV1**](#getsegmentdetailsv1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid} | Get segment details|
 |[**listProfileSegmentContactsV1**](#listprofilesegmentcontactsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts | List profile segment contacts|
 |[**listProfileSegmentsV1**](#listprofilesegmentsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | List profile segments|
 |[**listSegmentContactsV1**](#listsegmentcontactsv1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid}/contacts | List segment contacts|
 |[**listSegmentFilterAttributesV1**](#listsegmentfilterattributesv1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes | List segment filter attributes|
-|[**listSegmentsV1**](#listsegmentsv1) | **GET** /api/reach/v1/segmentation/segments | List segments|
 |[**previewContactsMatchingConditionsV1**](#previewcontactsmatchingconditionsv1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts | Preview contacts matching conditions|
 |[**updateAProfileSegmentV1**](#updateaprofilesegmentv1) | **PUT** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Update a profile segment|
 
@@ -69,61 +66,6 @@ const { status, data } = await apiInstance.countProfileSegmentContactsV1(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Success response |  -  |
-|**401** | Unauthenticated response |  -  |
-|**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **createANewContactSegmentV1**
-> ReachV1ContactsSegmentsSegmentResource createANewContactSegmentV1(reachV1ContactsSegmentsStoreRequest)
-
-Create a new contact segment.  This endpoint allows creating a new contact segment that can be used to organize contacts. The segment can be configured with specific criteria like email, name, subscription status, etc.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client\'s default profile and cannot create segments in any other profile. Use `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-
-### Example
-
-```typescript
-import {
-    ReachSegmentsApi,
-    Configuration,
-    ReachV1ContactsSegmentsStoreRequest
-} from '@hostinger/sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ReachSegmentsApi(configuration);
-
-let reachV1ContactsSegmentsStoreRequest: ReachV1ContactsSegmentsStoreRequest; //
-
-const { status, data } = await apiInstance.createANewContactSegmentV1(
-    reachV1ContactsSegmentsStoreRequest
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
-| **reachV1ContactsSegmentsStoreRequest** | **ReachV1ContactsSegmentsStoreRequest**|  | |
-
-
-### Return type
-
-**ReachV1ContactsSegmentsSegmentResource**
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success response |  -  |
-|**422** | Validation error response |  -  |
 |**401** | Unauthenticated response |  -  |
 |**500** | Error response |  -  |
 
@@ -273,59 +215,6 @@ const { status, data } = await apiInstance.getProfileSegmentDetailsV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
-| **segmentUuid** | [**string**] | Segment uuid parameter | defaults to undefined|
-
-
-### Return type
-
-**ReachV1ContactsSegmentsSegmentResource**
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success response |  -  |
-|**401** | Unauthenticated response |  -  |
-|**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **getSegmentDetailsV1**
-> ReachV1ContactsSegmentsSegmentResource getSegmentDetailsV1()
-
-Get details of a specific segment.  This endpoint retrieves information about a single segment identified by UUID. Segments are used to organize and group contacts based on specific criteria.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client\'s default profile and cannot read segments of any other profile. Use `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-
-### Example
-
-```typescript
-import {
-    ReachSegmentsApi,
-    Configuration
-} from '@hostinger/sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ReachSegmentsApi(configuration);
-
-let segmentUuid: string; //Segment uuid parameter (default to undefined)
-
-const { status, data } = await apiInstance.getSegmentDetailsV1(
-    segmentUuid
-);
-```
-
-### Parameters
-
-|Name | Type | Description  | Notes|
-|------------- | ------------- | ------------- | -------------|
 | **segmentUuid** | [**string**] | Segment uuid parameter | defaults to undefined|
 
 
@@ -568,52 +457,6 @@ const { status, data } = await apiInstance.listSegmentFilterAttributesV1(
 ### Return type
 
 **ReachV1ContactsSegmentsSegmentFilterAttributesResource**
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-|**200** | Success response |  -  |
-|**401** | Unauthenticated response |  -  |
-|**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **listSegmentsV1**
-> Array<ReachV1ContactsSegmentsContactSegmentResource> listSegmentsV1()
-
-Get a list of all contact segments.  This endpoint returns a list of contact segments that can be used to organize contacts.  **Deprecated.** This endpoint cannot target a profile, so it always falls back to the client\'s default profile and cannot list the segments of any other profile. Use `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-
-### Example
-
-```typescript
-import {
-    ReachSegmentsApi,
-    Configuration
-} from '@hostinger/sdk';
-
-const configuration = new Configuration();
-const apiInstance = new ReachSegmentsApi(configuration);
-
-const { status, data } = await apiInstance.listSegmentsV1();
-```
-
-### Parameters
-This endpoint does not have any parameters.
-
-
-### Return type
-
-**Array<ReachV1ContactsSegmentsContactSegmentResource>**
 
 ### Authorization
 

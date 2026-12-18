@@ -7,9 +7,11 @@ All URIs are relative to *https://developers.hostinger.com*
 |[**addFormSubmitterTagsV1**](#addformsubmittertagsv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags|
 |[**createFormV1**](#createformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms | Create form|
 |[**deleteFormV1**](#deleteformv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Delete form|
+|[**discardFormChangesV1**](#discardformchangesv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard | Discard form changes|
 |[**duplicateFormV1**](#duplicateformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate | Duplicate form|
 |[**getFormDetailsV1**](#getformdetailsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Get form details|
 |[**listFormsV1**](#listformsv1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms | List forms|
+|[**publishFormV1**](#publishformv1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish | Publish form|
 |[**removeFormSubmitterTagV1**](#removeformsubmittertagv1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Remove form submitter tag|
 |[**updateFormTemplateV1**](#updateformtemplatev1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/template | Update form template|
 |[**updateFormV1**](#updateformv1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Update form|
@@ -190,6 +192,63 @@ const { status, data } = await apiInstance.deleteFormV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **discardFormChangesV1**
+> ReachV1FormsFormResource discardFormChangesV1()
+
+Drop the saved design changes of an `active` form that are not published yet.  Visitors keep getting the published design, and the form details report `has_unpublished_changes` as false afterwards. The dropped changes cannot be restored.  Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+
+### Example
+
+```typescript
+import {
+    ReachFormsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachFormsApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+let formUuid: string; //Form uuid parameter (default to undefined)
+
+const { status, data } = await apiInstance.discardFormChangesV1(
+    profileUuid,
+    formUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+| **formUuid** | [**string**] | Form uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**ReachV1FormsFormResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **duplicateFormV1**
 > ReachV1FormsFormResource duplicateFormV1()
 
@@ -249,7 +308,7 @@ const { status, data } = await apiInstance.duplicateFormV1(
 # **getFormDetailsV1**
 > ReachV1FormsFormDetailsResource getFormDetailsV1()
 
-Get a single form with the URL of its hosted template and the tags it applies to the contacts it captures.  There is no ready-made embed snippet in the response - either serve the template HTML yourself or build your own embed around the form uuid.
+Get a single form with the URL of its hosted template, the code to embed it on a website, the custom contact fields its published design submits and the tags it applies to the contacts it captures.  `has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the publish form operation, or drop them with the discard form changes operation.
 
 ### Example
 
@@ -367,6 +426,64 @@ const { status, data } = await apiInstance.listFormsV1(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **publishFormV1**
+> ReachV1FormsFormResource publishFormV1()
+
+Make the latest saved design of an `active` form the one visitors get.  The form stays `active` and keeps accepting submissions during the call. A form whose latest design is already published is left as it is. Use it after saving a design with the update form template operation while the form is live, or when the form details report `has_unpublished_changes`.  Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to take such a form live, set its status to `active` with the update form operation, which also publishes its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design, and with `422` when the design is incomplete or the popup settings are invalid.
+
+### Example
+
+```typescript
+import {
+    ReachFormsApi,
+    Configuration
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new ReachFormsApi(configuration);
+
+let profileUuid: string; //Profile uuid parameter (default to undefined)
+let formUuid: string; //Form uuid parameter (default to undefined)
+
+const { status, data } = await apiInstance.publishFormV1(
+    profileUuid,
+    formUuid
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **profileUuid** | [**string**] | Profile uuid parameter | defaults to undefined|
+| **formUuid** | [**string**] | Form uuid parameter | defaults to undefined|
+
+
+### Return type
+
+**ReachV1FormsFormResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success response |  -  |
+|**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **removeFormSubmitterTagV1**
 > CommonSuccessEmptyResource removeFormSubmitterTagV1(reachV1FormsRemoveTagRequest)
 
@@ -432,7 +549,7 @@ const { status, data } = await apiInstance.removeFormSubmitterTagV1(
 # **updateFormTemplateV1**
 > ReachV1FormsFormTemplateVersionResource updateFormTemplateV1(reachV1FormsUpdateTemplateRequest)
 
-Save `content` as the latest design of a form and return the stored version.  The HTML is sanitized and, unless the plan allows removing it, the Reach signature is added. Visitors submit the form with an `email` field (required) and optional `name`, `surname` and `phone`. After sanitizing, the design must contain a form container (`data-reach-form`), an email input (`data-reach-field=\"email\"`) and a submit button (`data-reach-submit`); otherwise the request fails with `422` and `errors.content` lists `missing_form_container`, `missing_email_field` and/or `missing_submit_button`.  A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this design. On a form that is already `active` the saved design is not public until the form is paused and set to `active` again. Saving a design does not consume AI credits.
+Save `content` as the latest design of a form and return the stored version.  The HTML is sanitized and, unless the plan allows removing it, the Reach signature is added. Visitors submit the form with an `email` field (required) and optional `name`, `surname` and `phone`. After sanitizing, the design must contain a form container (`data-reach-form`), an email input (`data-reach-field=\"email\"`) and a submit button (`data-reach-submit`); otherwise the request fails with `422` and `errors.content` lists `missing_form_container`, `missing_email_field` and/or `missing_submit_button`.  A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this design. On a form that is already `active` the saved design is not public until you call the publish form operation. Saving a design does not consume AI credits.
 
 ### Example
 
@@ -493,7 +610,7 @@ const { status, data } = await apiInstance.updateFormTemplateV1(
 # **updateFormV1**
 > ReachV1FormsFormResource updateFormV1(reachV1FormsUpdateRequest)
 
-Rename a form and/or change its status.  Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is not reachable by visitors until it is taken live. Design changes saved while the form is already `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename the automatic `form:{name}` tag.
+Rename a form and/or change its status.  Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is not reachable by visitors until it is taken live. Design changes saved while the form is already `active` stay unpublished until you call the publish form operation. Renaming does not rename the automatic `form:{name}` tag.
 
 ### Example
 
