@@ -1,9 +1,9 @@
-## @hostinger/sdk@10.1.7
+## @hostinger/sdk@10.1.8
 
 For more information, please visit [https://developers.hostinger.com](https://developers.hostinger.com).
 
 ### Usage
 
 ```
-npm install @hostinger/sdk@10.1.7 --save
+npm install @hostinger/sdk@10.1.8 --save
 ```
