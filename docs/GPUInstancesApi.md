@@ -5,6 +5,7 @@ All URIs are relative to *https://developers.hostinger.com*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**createInstanceV1**](#createinstancev1) | **POST** /api/gpu/v1/instances | Create instance|
+|[**createLLMInstanceV1**](#createllminstancev1) | **POST** /api/gpu/v1/llm-instances | Create LLM instance|
 |[**deleteInstanceV1**](#deleteinstancev1) | **DELETE** /api/gpu/v1/instances/{instanceId} | Delete instance|
 |[**getInstanceCredentialsV1**](#getinstancecredentialsv1) | **GET** /api/gpu/v1/instances/{instanceId}/credentials | Get instance credentials|
 |[**getInstanceDetailsV1**](#getinstancedetailsv1) | **GET** /api/gpu/v1/instances/{instanceId} | Get instance details|
@@ -40,6 +41,61 @@ const { status, data } = await apiInstance.createInstanceV1(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **gPUV1InstanceStoreRequest** | **GPUV1InstanceStoreRequest**|  | |
+
+
+### Return type
+
+**CommonSuccessEmptyResource**
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Success empty response |  -  |
+|**422** | Validation error response |  -  |
+|**401** | Unauthenticated response |  -  |
+|**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **createLLMInstanceV1**
+> CommonSuccessEmptyResource createLLMInstanceV1(gPUV1LlmInstanceStoreRequest)
+
+Create a new GPU instance with a preinstalled LLM.  Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of that variant. The instance runs on the cheapest available instance type in the group. Your account must have enough credits to run the instance for its first hour.  The instance is created asynchronously: a successful request returns immediately, and the instance appears in the instance list while its `status` moves from `created` through `creating` to `running`.  The model is installed after the instance reaches `running`; the instance is ready once its `action_lock` is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI, sign up right away: the first account created on it becomes the administrator.  Use this endpoint to deploy a ready-to-use LLM on a GPU.
+
+### Example
+
+```typescript
+import {
+    GPUInstancesApi,
+    Configuration,
+    GPUV1LlmInstanceStoreRequest
+} from '@hostinger/sdk';
+
+const configuration = new Configuration();
+const apiInstance = new GPUInstancesApi(configuration);
+
+let gPUV1LlmInstanceStoreRequest: GPUV1LlmInstanceStoreRequest; //
+
+const { status, data } = await apiInstance.createLLMInstanceV1(
+    gPUV1LlmInstanceStoreRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **gPUV1LlmInstanceStoreRequest** | **GPUV1LlmInstanceStoreRequest**|  | |
 
 
 ### Return type
