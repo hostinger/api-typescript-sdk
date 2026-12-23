@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **uuid** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
 **surname** | **string** |  | [optional] [default to undefined]
-**email** | **string** |  | [optional] [default to undefined]
+**email** | **string** | Empty string when the contact has no email | [optional] [default to undefined]
 **phone** | **string** |  | [optional] [default to undefined]
 **subscription_status** | **string** |  | [optional] [default to undefined]
 **subscribed_at** | **string** |  | [optional] [default to undefined]

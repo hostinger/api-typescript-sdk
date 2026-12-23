@@ -16,7 +16,7 @@ All URIs are relative to *https://developers.hostinger.com*
 # **createANewContactV1**
 > CommonSuccessEmptyResource createANewContactV1(reachV1ContactsStoreRequest)
 
-Create a new contact in the email marketing system.  This endpoint allows you to create a new contact with basic information like name, email, and surname.  If double opt-in is enabled, the contact will be created with a pending status and a confirmation email will be sent.
+Create a new contact in the email marketing system.  This endpoint allows you to create a new contact with basic information like name, email, and surname. A contact needs an email, a phone or both.  If double opt-in is enabled, a contact with an email will be created with a pending status and a confirmation email will be sent.
 
 ### Example
 
@@ -71,7 +71,7 @@ const { status, data } = await apiInstance.createANewContactV1(
 # **createContactsInBulkV1**
 > CommonSuccessEmptyResource createContactsInBulkV1(reachV1ContactsBulkStoreRequest)
 
-Create many contacts in a profile in a single call.  The contacts are imported in the background, so a success response means the import was accepted rather than finished. Contacts whose email already exists in the profile keep their current values; only the ones that are still empty, custom fields included, are filled in. If double opt-in is enabled, new contacts start off pending and are sent a confirmation email.
+Create many contacts in a profile in a single call.  The contacts are imported in the background, so a success response means the import was accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose email already exists in the profile keep their current values; only the ones that are still empty, custom fields included, are filled in. A contact without an email is skipped when its phone already belongs to a contact. If double opt-in is enabled, new contacts with an email start off pending and are sent a confirmation email.
 
 ### Example
 
@@ -129,7 +129,7 @@ const { status, data } = await apiInstance.createContactsInBulkV1(
 # **createNewContactsV1**
 > CommonSuccessEmptyResource createNewContactsV1(reachV1ContactsStoreRequest)
 
-Create a new contact in the email marketing system.  This endpoint allows you to create a new contact with basic information like name, email, and surname.  If double opt-in is enabled, the contact will be created with a pending status and a confirmation email will be sent.
+Create a new contact in the email marketing system.  This endpoint allows you to create a new contact with basic information like name, email, and surname. A contact needs an email, a phone or both.  If double opt-in is enabled, a contact with an email will be created with a pending status and a confirmation email will be sent.
 
 ### Example
 
@@ -420,7 +420,7 @@ const { status, data } = await apiInstance.listProfileContactsV1(
 # **updateAContactV1**
 > ReachV1ContactsProfileContactUpdateResource updateAContactV1(reachV1ContactsUpdateRequest)
 
-Update a contact\'s attributes and custom field values.  Only the properties present in the request body are changed, so a partial body is enough to change a single attribute. Sending a property as `null` clears it.  The response carries the contact\'s core attributes. Read back its tags, custom field values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
+Update a contact\'s attributes and custom field values.  Only the properties present in the request body are changed, so a partial body is enough to change a single attribute. Sending a property as `null` clears it, except `email`, which cannot be removed.  The response carries the contact\'s core attributes. Read back its tags, custom field values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
 
 ### Example
 
